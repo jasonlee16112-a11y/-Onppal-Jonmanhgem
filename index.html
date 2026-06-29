@@ -1,0 +1,3220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>운빨존망겜 - 원작 재현 초고화질 완전판</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 아이콘 로드 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbit&family=Pretendard:wght@400;700;900&display=swap');
+        
+        body { 
+            background-color: #040509; 
+            color: #ffffff; 
+            font-family: 'Pretendard', 'Orbit', sans-serif; 
+            overflow-x: hidden;
+            overflow-y: auto;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        .bg-cyber {
+            background-image: linear-gradient(rgba(4, 5, 9, 0.95), rgba(9, 11, 20, 0.97)), 
+                              url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbbLoQ4N7DmcJfZwDQ8W4i2NL_zDkj0EF5sg&s');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .text-glow-mythic {
+            text-shadow: 0 0 10px rgba(244, 63, 94, 0.8), 0 0 20px rgba(244, 63, 94, 0.4);
+        }
+        .text-glow-god {
+            text-shadow: 0 0 12px rgba(34, 211, 238, 0.9), 0 0 25px rgba(34, 211, 238, 0.5);
+        }
+
+        .border-mythic {
+            border-color: rgba(244, 63, 94, 0.5);
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.25);
+        }
+
+        /* 탭 활성화 커스텀 */
+        .tab-btn.active {
+            background-color: #4f46e5;
+            color: white;
+            border-color: #6366f1;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+
+        /* 크롬 스크롤 바 미니멀 코딩 */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #312e81;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-cyber min-h-screen flex flex-col justify-start items-center p-2 sm:p-4">
+
+<!-- Lobby Screen -->
+<div id="lobbyScreen" class="w-full max-w-lg bg-slate-950/95 border border-indigo-500/30 rounded-2xl p-5 text-center shadow-2xl backdrop-blur-md flex flex-col gap-4 mt-2">
+    <div class="relative w-full h-36 rounded-xl overflow-hidden border border-indigo-500/40">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbbLoQ4N7DmcJfZwDQ8W4i2NL_zDkj0EF5sg&s" 
+             alt="운빨존망겜" class="w-full h-full object-cover brightness-110">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+        <div class="absolute bottom-2 left-3 right-3 text-left">
+            <span class="bg-rose-600 text-white text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider">LUCKY DEFENSE COMPLETE</span>
+            <h2 class="text-sm font-black text-white mt-0.5">신화 가디언 / 유물 상점 / 광산 / 도감 대수록</h2>
+        </div>
+    </div>
+    
+    <div>
+        <h1 class="text-4xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-amber-400 to-indigo-400">
+            운빨존망겜
+        </h1>
+        <p class="text-[9px] text-cyan-400 font-semibold uppercase tracking-widest font-mono mt-1">HIGH QUALITY REMASTERED EDITION</p>
+    </div>
+    
+    <!-- 기능 안내 카드 -->
+    <div class="bg-slate-900/80 p-3.5 rounded-xl text-left text-xs space-y-1.5 text-slate-300 border border-slate-800">
+        <p class="font-bold text-amber-400 text-center mb-1"><i class="fa-solid fa-star-of-life mr-1"></i> 전술 오리지널 완전판 핵심 규칙</p>
+        <p><span class="text-rose-400 font-black">1. 보안관 & 도둑냥이 소환:</span> 도적냥이(일반)를 모으고 보안관(희귀)과 합성해 상급 유닛으로 올려보세요.</p>
+        <p><span class="text-cyan-400 font-bold">2. 개구리 25% 도박:</span> 행운석 3개로 궁극의 '황금 성룡' 각성에 도전하거나 물거품으로 소멸!</p>
+        <p><span class="text-emerald-400 font-bold">3. 청룡 냥법사 변신:</span> 냥법사(디안)는 일정 타격 시 동양의 푸른 창천룡으로 일시 진화합니다.</p>
+    </div>
+
+    <!-- 난이도 선택 -->
+    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700 space-y-2">
+        <p class="text-[10px] font-black text-center text-amber-400 uppercase tracking-widest mb-2">
+            <i class="fa-solid fa-shield-halved mr-1"></i>난이도 선택
+        </p>
+        <div class="grid grid-cols-4 gap-1.5" id="difficultyBtns">
+            <button data-diff="easy"
+                class="diff-btn relative py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-950/60 text-emerald-300 font-black text-[10px] transition active:scale-95 flex flex-col items-center gap-0.5 selected-diff">
+                <i class="fa-solid fa-seedling text-base"></i>
+                <span>쉬움</span>
+                <span class="text-[8px] font-normal text-emerald-400/70">7마리/웨이브</span>
+            </button>
+            <button data-diff="normal" id="diffBtn-normal"
+                class="diff-btn relative py-2.5 rounded-xl border-2 border-blue-500 bg-blue-950/60 text-blue-300 font-black text-[10px] transition active:scale-95 flex flex-col items-center gap-0.5 opacity-50 cursor-not-allowed"
+                disabled>
+                <i class="fa-solid fa-sword text-base"></i>
+                <span>보통</span>
+                <span class="text-[8px] font-normal text-blue-400/70">10마리/웨이브</span>
+                <span class="lock-badge absolute -top-1.5 -right-1 bg-slate-700 text-slate-300 text-[7px] px-1 rounded-full"><i class="fa-solid fa-lock"></i></span>
+            </button>
+            <button data-diff="hard" id="diffBtn-hard"
+                class="diff-btn relative py-2.5 rounded-xl border-2 border-orange-500 bg-orange-950/60 text-orange-300 font-black text-[10px] transition active:scale-95 flex flex-col items-center gap-0.5 opacity-50 cursor-not-allowed"
+                disabled>
+                <i class="fa-solid fa-skull text-base"></i>
+                <span>어려움</span>
+                <span class="text-[8px] font-normal text-orange-400/70">12마리/웨이브</span>
+                <span class="lock-badge absolute -top-1.5 -right-1 bg-slate-700 text-slate-300 text-[7px] px-1 rounded-full"><i class="fa-solid fa-lock"></i></span>
+            </button>
+            <button data-diff="impossible" id="diffBtn-impossible"
+                class="diff-btn relative py-2.5 rounded-xl border-2 border-rose-600 bg-rose-950/60 text-rose-300 font-black text-[10px] transition active:scale-95 flex flex-col items-center gap-0.5 opacity-50 cursor-not-allowed"
+                disabled>
+                <i class="fa-solid fa-fire-flame-curved text-base"></i>
+                <span>불가능</span>
+                <span class="text-[8px] font-normal text-rose-400/70">15마리/웨이브</span>
+                <span class="lock-badge absolute -top-1.5 -right-1 bg-slate-700 text-slate-300 text-[7px] px-1 rounded-full"><i class="fa-solid fa-lock"></i></span>
+            </button>
+        </div>
+        <!-- 선택된 난이도 정보 -->
+        <div id="diffInfoBox" class="bg-slate-950/70 rounded-lg px-3 py-1.5 text-[9px] text-slate-300 flex justify-between items-center border border-slate-800">
+            <span id="diffInfoText">🌱 <b class="text-emerald-400">쉬움</b> — 몬스터 7마리/웨이브 · 50웨이브 · 행운석 3개 · 골드 150</span>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
+        <button id="openCodexBtn" class="py-3 bg-slate-900 hover:bg-slate-850 text-slate-200 border border-slate-700 font-bold text-xs rounded-xl transition active:scale-95">
+            <i class="fa-solid fa-book-open mr-1.5 text-indigo-400"></i>가디언/몬스터 도감
+        </button>
+        <button id="startGameBtn" class="py-3 bg-gradient-to-r from-rose-500 via-purple-600 to-indigo-500 hover:brightness-110 text-white font-black text-xs rounded-xl shadow-[0_0_15px_rgba(244,63,94,0.3)] transition-all hover:scale-[1.02] active:scale-95">
+            <i class="fa-solid fa-crosshairs mr-1.5"></i>전장 수비 입장하기
+        </button>
+    </div>
+</div>
+
+<!-- Game Play Screen -->
+<div id="gameScreen" class="w-full max-w-lg hidden flex flex-col gap-2 z-10 mt-1">
+    <!-- 통합형 전장 상단 대시바 -->
+    <div class="grid grid-cols-5 gap-1.5 bg-slate-950/90 border border-slate-800 p-2 rounded-xl shadow-2xl backdrop-blur-md">
+        <div class="text-center bg-slate-900/60 rounded-lg py-1 px-0.5 border border-slate-800">
+            <p class="text-[8px] text-yellow-500 font-bold uppercase"><i class="fa-solid fa-coins mr-0.5"></i>골드</p>
+            <p id="gold" class="text-xs font-black text-yellow-400">200</p>
+        </div>
+        <div class="text-center bg-slate-900/60 rounded-lg py-1 px-0.5 border border-slate-800">
+            <p class="text-[8px] text-rose-400 font-bold uppercase"><i class="fa-solid fa-gem mr-0.5"></i>행운석</p>
+            <p id="luckyStone" class="text-xs font-black text-rose-400">10</p>
+        </div>
+        <div class="text-center bg-slate-900/60 rounded-lg py-1 px-0.5 border border-slate-800">
+            <p class="text-[8px] text-red-400 font-bold uppercase"><i class="fa-solid fa-shield-halved mr-0.5"></i>쉴드</p>
+            <p id="hp" class="text-xs font-black text-red-500">20</p>
+        </div>
+        <div class="text-center bg-slate-900/60 rounded-lg py-1 px-0.5 border border-slate-800">
+            <p class="text-[8px] text-blue-400 font-bold uppercase"><i class="fa-solid fa-ghost mr-0.5"></i>개체수</p>
+            <p id="monsterCount" class="text-xs font-black text-red-300">0 / 50</p>
+        </div>
+        <div class="text-center bg-slate-900/60 rounded-lg py-1 px-0.5 border border-slate-800">
+            <p class="text-[8px] text-teal-400 font-bold uppercase"><i class="fa-solid fa-forward-step mr-0.5"></i>웨이브</p>
+            <p id="wave" class="text-xs font-black text-teal-400">1 / 50</p>
+        </div>
+    </div>
+
+    <!-- 정보 보드 및 속도 제어 -->
+    <div class="flex justify-between items-center px-1">
+        <div class="bg-slate-950/60 border border-slate-800 rounded px-2 py-0.5 text-[9px] text-indigo-300 font-bold truncate max-w-[250px] flex items-center gap-1">
+            <i class="fa-solid fa-circle-info text-indigo-400"></i>
+            <span id="msg">신화 조합 & 개구리 복권 가동 준비 완료!</span>
+        </div>
+        <div class="flex items-center gap-1">
+            <span id="diffBadge" class="text-[8px] font-black px-2 py-1 rounded border border-emerald-600 bg-emerald-950/60 text-emerald-400">🌱 쉬움</span>
+            <button id="soundBtn" class="bg-slate-900 border border-slate-800 hover:border-indigo-500/20 text-slate-300 text-[8px] px-2 py-1 rounded transition active:scale-95">
+                <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+            </button>
+            <button id="inGameCodexBtn" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[8px] text-slate-300 font-bold px-2 py-1 rounded transition active:scale-95">
+                도감
+            </button>
+            <button id="speedBtn" class="bg-slate-900 hover:bg-slate-850 border border-indigo-500/30 text-indigo-400 text-[8px] font-black px-2.5 py-1 rounded transition active:scale-95">
+                배속: <span id="speedVal">1X</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 캔버스 전장 타일 -->
+    <div class="relative bg-slate-950 rounded-2xl overflow-hidden border border-indigo-500/30 shadow-[0_0_25px_rgba(99,102,241,0.15)]">
+        <canvas id="gameCanvas" width="500" height="500" class="block w-full h-auto"></canvas>
+    </div>
+
+    <!-- 유닛 상세 보기 패널 -->
+    <div id="unitDetailPanel" class="hidden bg-slate-950/95 border border-yellow-500/40 p-2.5 rounded-xl flex items-center justify-between gap-2 shadow-lg transition duration-200">
+        <div class="flex items-center gap-2">
+            <div id="detailIcon" class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm border">?</div>
+            <div>
+                <div class="flex items-center gap-1.5">
+                    <span id="detailName" class="text-xs font-black">유닛 이름</span>
+                    <span id="detailType" class="text-[8px] px-1.5 py-0.2 rounded font-bold">타입</span>
+                </div>
+                <p id="detailDmg" class="text-[10px] text-slate-400 mt-0.5">공격력: 0 / 사거리: 0</p>
+                <!-- 개구리 왕자 전용 각성 버튼 -->
+                <button id="awakenFrogBtn" class="hidden mt-1 px-2.5 py-0.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 text-white text-[9px] font-black rounded-full shadow-md animate-bounce">
+                    <i class="fa-solid fa-crown mr-1"></i>왕자 각성 찬스! (소모: 행운석 3개)
+                </button>
+            </div>
+        </div>
+        <button id="sellUnitBtn" class="bg-red-950/60 hover:bg-red-900/60 border border-red-800 text-red-200 text-[10px] font-black px-4 py-2 rounded-lg transition active:scale-95 flex flex-col items-center justify-center">
+            <span><i class="fa-solid fa-trash-can mr-1"></i>유닛 해체</span>
+            <span id="sellReturnVal" class="text-[8px] text-yellow-400 mt-0.5">+50G</span>
+        </button>
+    </div>
+
+    <div class="bg-slate-950/95 border border-slate-800 p-2.5 rounded-xl shadow-2xl flex flex-col gap-2">
+        <!-- 5대 제어 탭 스위처 -->
+        <div class="grid grid-cols-5 gap-1 border-b border-slate-800 pb-1.5">
+            <button onclick="switchTab('upgrade')" id="tab-upgrade" class="tab-btn py-1 text-[9px] font-black rounded-lg border border-slate-800 active transition text-slate-400">강화</button>
+            <button onclick="switchTab('mythic')" id="tab-mythic" class="tab-btn py-1 text-[9px] font-black rounded-lg border border-slate-800 transition text-slate-400">신화조합</button>
+            <button onclick="switchTab('gamble')" id="tab-gamble" class="tab-btn py-1 text-[9px] font-black rounded-lg border border-slate-800 transition text-slate-400">도박</button>
+            <button onclick="switchTab('artifacts')" id="tab-artifacts" class="tab-btn py-1 text-[9px] font-black rounded-lg border border-slate-800 transition text-slate-400">광산/유물</button>
+            <button onclick="switchTab('missions')" id="tab-missions" class="tab-btn py-1 text-[9px] font-black rounded-lg border border-slate-800 transition text-slate-400">미션 <span id="missionBadge" class="hidden bg-rose-600 text-white rounded-full px-1 text-[7px]">!</span></button>
+        </div>
+
+        <!-- 탭 1. 강화 프로토콜 -->
+        <div id="pane-upgrade" class="tab-pane space-y-1.5">
+            <div class="grid grid-cols-2 gap-2">
+                <button id="summonBtn" class="relative bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 hover:brightness-110 text-slate-950 font-black py-2 rounded-xl shadow-lg transition duration-200 active:scale-95 flex flex-col items-center justify-center">
+                    <span class="text-[11px] tracking-wider flex items-center gap-1 font-black"><i class="fa-solid fa-wand-magic-sparkles"></i> 무작위 랜덤 소환</span>
+                    <span class="text-[9px] text-slate-900 font-bold">비용: 50 골드</span>
+                </button>
+                <button id="waveBtn" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white font-black py-2 rounded-xl shadow-lg transition duration-200 active:scale-95 flex flex-col items-center justify-center">
+                    <span class="text-[11px] tracking-wider flex items-center gap-1"><i class="fa-solid fa-play"></i> 차원 웨이브 개시</span>
+                    <span class="text-[8px] text-emerald-200 font-medium" id="waveBtnSub">클리어 보상: 골드&행운석</span>
+                </button>
+            </div>
+            
+            <div class="bg-slate-900/50 rounded-lg p-1.5 border border-slate-800/80">
+                <p class="text-[8px] text-slate-400 font-bold mb-1 flex justify-between items-center">
+                    <span><i class="fa-solid fa-arrows-up-to-line mr-1 text-yellow-500"></i> 등급 무기 공격력 영구 업그레이드</span>
+                    <span class="text-[7px] text-emerald-400"><i class="fa-solid fa-circle-check"></i> 소환 시 즉각 데미지 적용</span>
+                </p>
+                <div class="grid grid-cols-4 gap-1">
+                    <button onclick="upgradeTier('COMMON')" id="upCommonBtn" class="flex flex-col items-center justify-center bg-slate-900 hover:bg-slate-850 p-1 rounded-lg border border-slate-800 text-[8px]">
+                        <span class="text-slate-400 font-bold">일반 <span id="lvlCOMMON">Lv.1</span></span>
+                        <span class="text-yellow-400 font-bold text-[7px]" id="costCOMMON">100G</span>
+                    </button>
+                    <button onclick="upgradeTier('RARE')" id="upRareBtn" class="flex flex-col items-center justify-center bg-slate-900 hover:bg-slate-850 p-1 rounded-lg border border-slate-800 text-[8px]">
+                        <span class="text-blue-400 font-bold">희귀 <span id="lvlRARE">Lv.1</span></span>
+                        <span class="text-yellow-400 font-bold text-[7px]" id="costRARE">150G</span>
+                    </button>
+                    <button onclick="upgradeTier('EPIC')" id="upEpicBtn" class="flex flex-col items-center justify-center bg-slate-900 hover:bg-slate-850 p-1 rounded-lg border border-slate-800 text-[8px]">
+                        <span class="text-purple-400 font-bold">영웅 <span id="lvlEPIC">Lv.1</span></span>
+                        <span class="text-yellow-400 font-bold text-[7px]" id="costEPIC">200G</span>
+                    </button>
+                    <button onclick="upgradeTier('LEGENDARY')" id="upLegendaryBtn" class="flex flex-col items-center justify-center bg-slate-900 hover:bg-slate-850 p-1 rounded-lg border border-slate-800 text-[8px]">
+                        <span class="text-amber-400 font-bold">전설 <span id="lvlLEGENDARY">Lv.1</span></span>
+                        <span class="text-yellow-400 font-bold text-[7px]" id="costLEGENDARY">300G</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 탭 2. 신화 유닛 조합실 -->
+        <div id="pane-mythic" class="tab-pane hidden space-y-1.5">
+            <p class="text-[8px] text-rose-400 font-bold"><i class="fa-solid fa-receipt mr-1"></i>신화 레시피: 필드에 하위 재료가 완비되면 신화 조합 버튼이 가동됩니다.</p>
+            <div class="grid grid-cols-2 gap-1.5">
+                <!-- 조합: 디안 -->
+                <div class="bg-slate-900/60 p-1.5 rounded-lg border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-black text-rose-400">디안 (냥법사)</span>
+                            <span class="text-[7px] text-slate-400 bg-slate-950 px-1 py-0.2 rounded">마법</span>
+                        </div>
+                        <p class="text-[8px] text-slate-300 mt-0.5">재료: 도둑냥이(일반) + 보안관(희귀)</p>
+                    </div>
+                    <button onclick="craftMythic('DIAN')" class="w-full mt-1.5 py-1 bg-rose-950/80 hover:bg-rose-900 border border-rose-500/30 text-white font-black text-[9px] rounded-md transition flex items-center justify-center gap-1">
+                        <span>신화 융합</span>
+                        <span class="text-yellow-400 text-[8px]"><i class="fa-solid fa-gem mr-0.5"></i>5개</span>
+                    </button>
+                </div>
+
+                <!-- 조합: 랜슬롯 -->
+                <div class="bg-slate-900/60 p-1.5 rounded-lg border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-black text-rose-400">랜슬롯 (은빛검사)</span>
+                            <span class="text-[7px] text-amber-500 bg-slate-950 px-1 py-0.2 rounded">%가해</span>
+                        </div>
+                        <p class="text-[8px] text-slate-300 mt-0.5">재료: 보안관(희귀) + 워머신(영웅)</p>
+                    </div>
+                    <button onclick="craftMythic('LANCELOT')" class="w-full mt-1.5 py-1 bg-rose-950/80 hover:bg-rose-900 border border-rose-500/30 text-white font-black text-[9px] rounded-md transition flex items-center justify-center gap-1">
+                        <span>신화 융합</span>
+                        <span class="text-yellow-400 text-[8px]"><i class="fa-solid fa-gem mr-0.5"></i>8개</span>
+                    </button>
+                </div>
+
+                <!-- 조합: 개구리 왕자 -->
+                <div class="bg-slate-900/60 p-1.5 rounded-lg border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-black text-rose-400">개구리 왕자 (25%복권)</span>
+                            <span class="text-[7px] text-emerald-400 bg-slate-950 px-1 py-0.2 rounded">도박형</span>
+                        </div>
+                        <p class="text-[8px] text-slate-300 mt-0.5">재료: 도둑냥이(일반) + 워머신(영웅)</p>
+                    </div>
+                    <button onclick="craftMythic('FROG')" class="w-full mt-1.5 py-1 bg-rose-950/80 hover:bg-rose-900 border border-rose-500/30 text-white font-black text-[9px] rounded-md transition flex items-center justify-center gap-1">
+                        <span>신화 융합</span>
+                        <span class="text-yellow-400 text-[8px]"><i class="fa-solid fa-gem mr-0.5"></i>6개</span>
+                    </button>
+                </div>
+
+                <!-- 조합: 배트맨 (Bane) -->
+                <div class="bg-slate-900/60 p-1.5 rounded-lg border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-black text-rose-400">배트맨 (야구배트)</span>
+                            <span class="text-[7px] text-indigo-400 bg-slate-950 px-1 py-0.2 rounded">딜러</span>
+                        </div>
+                        <p class="text-[8px] text-slate-300 mt-0.5">재료: 어둠사냥꾼(전설) + 도둑냥이(일반)</p>
+                    </div>
+                    <button onclick="craftMythic('BANE')" class="w-full mt-1.5 py-1 bg-rose-950/80 hover:bg-rose-900 border border-rose-500/30 text-white font-black text-[9px] rounded-md transition flex items-center justify-center gap-1">
+                        <span>신화 융합</span>
+                        <span class="text-yellow-400 text-[8px]"><i class="fa-solid fa-gem mr-0.5"></i>10개</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 탭 3. 도박 시스템 -->
+        <div id="pane-gamble" class="tab-pane hidden space-y-2">
+            <p class="text-[8px] text-amber-400 font-bold"><i class="fa-solid fa-clover mr-1"></i>성공 확률은 고대 유물 [네잎클로버] 획득 시 10% 증가합니다!</p>
+            <div class="grid grid-cols-2 gap-2">
+                <!-- 일반 골드 도박 -->
+                <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/80 text-center flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-xs font-black text-slate-200">일반 골드 복권</h4>
+                        <p class="text-[8.5px] text-slate-400 mt-1">45% 꽝 / 40% 도둑냥이 / 12% 보안관 / 3% 워머신</p>
+                    </div>
+                    <button onclick="tryGamble('GOLD')" class="w-full mt-3 py-2 bg-slate-950 hover:bg-slate-850 text-yellow-400 border border-slate-700 font-bold text-xs rounded-lg transition active:scale-95">
+                        <i class="fa-solid fa-coins mr-1"></i>골드 뽑기 (100골드)
+                    </button>
+                </div>
+
+                <!-- 고급 스톤 도박 -->
+                <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/80 text-center flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-xs font-black text-rose-400">행운석 스페셜 복권</h4>
+                        <p class="text-[8.5px] text-slate-400 mt-1">50% 꽝 / 35% 워머신 / 12% 어둠사냥꾼 / 3% 신화 냥법사</p>
+                    </div>
+                    <button onclick="tryGamble('STONE')" class="w-full mt-3 py-2 bg-rose-950/60 hover:bg-rose-900/60 text-white border border-rose-500/40 font-bold text-xs rounded-lg transition active:scale-95">
+                        <i class="fa-solid fa-gem mr-1"></i>행운석 뽑기 (석 4개)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 탭 4. 광산 & 유물 상점 -->
+        <div id="pane-artifacts" class="tab-pane hidden space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+                <!-- 광산 관리 -->
+                <div class="bg-slate-900/60 p-2 rounded-xl border border-slate-800/80 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[9px] text-cyan-400 font-extrabold uppercase"><i class="fa-solid fa-helmet-safety mr-1"></i>골드 & 행운석 탄광 광산</span>
+                        <p class="text-[8px] text-slate-400 mt-1">현재 생산: 초당 +<span id="mineGoldRate">1</span>G / <span id="mineStoneChance">5</span>% 확률 행운석</p>
+                    </div>
+                    <button onclick="upgradeMine()" class="w-full mt-2.5 py-1.5 bg-cyan-950/60 hover:bg-cyan-900 border border-cyan-500/30 text-white font-black text-[9px] rounded-lg transition active:scale-95 flex justify-between px-2">
+                        <span>광산 굴착 속도 업</span>
+                        <span class="text-yellow-400" id="mineUpgradeCost">120G</span>
+                    </button>
+                </div>
+
+                <!-- 영구 유물 도감 -->
+                <div class="bg-slate-900/60 p-2 rounded-xl border border-slate-800/80 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[9px] text-amber-500 font-extrabold uppercase"><i class="fa-solid fa-vault mr-1"></i>태고의 상위 고대 유물</span>
+                        <p class="text-[8px] text-slate-400 mt-1" id="activeArtifactsText">활성 유물: 없음</p>
+                    </div>
+                    <button onclick="buyArtifact()" class="w-full mt-2.5 py-1.5 bg-amber-950/60 hover:bg-amber-900 border border-amber-500/30 text-white font-black text-[9px] rounded-lg transition active:scale-95 flex justify-between px-2">
+                        <span>랜덤 유물 가챠 발굴</span>
+                        <span class="text-rose-400"><i class="fa-solid fa-gem mr-0.5"></i>12개</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 탭 5. 도전 과제 미션방 -->
+        <div id="pane-missions" class="tab-pane hidden space-y-1.5">
+            <div class="space-y-1.5 max-h-[110px] overflow-y-auto pr-1">
+                <div id="mission-0" class="bg-slate-900/60 p-1.5 rounded border border-slate-800 flex justify-between items-center">
+                    <div>
+                        <p class="text-[9.5px] font-black text-slate-200">도둑단 동맹 <span class="text-[8px] text-indigo-400" id="m0-prog">0/6</span></p>
+                        <p class="text-[8px] text-slate-400 mt-0.5">필드에 일반 도둑냥이 6마리 이상 동시 유지</p>
+                    </div>
+                    <button onclick="claimMission(0)" id="m0-btn" class="px-2.5 py-1 bg-slate-950 border border-slate-700 text-slate-500 text-[8.5px] font-bold rounded cursor-not-allowed" disabled>보상 수령</button>
+                </div>
+
+                <div id="mission-1" class="bg-slate-900/60 p-1.5 rounded border border-slate-800 flex justify-between items-center">
+                    <div>
+                        <p class="text-[9.5px] font-black text-slate-200">운명의 개구리 <span class="text-[8px] text-indigo-400" id="m1-prog">0/1</span></p>
+                        <p class="text-[8px] text-slate-400 mt-0.5">합성 혹은 기도로 신화 유닛 1마리 획득</p>
+                    </div>
+                    <button onclick="claimMission(1)" id="m1-btn" class="px-2.5 py-1 bg-slate-950 border border-slate-700 text-slate-500 text-[8.5px] font-bold rounded cursor-not-allowed" disabled>보상 수령</button>
+                </div>
+
+                <div id="mission-2" class="bg-slate-900/60 p-1.5 rounded border border-slate-800 flex justify-between items-center">
+                    <div>
+                        <p class="text-[9.5px] font-black text-slate-200">탄광 재벌가 <span class="text-[8px] text-indigo-400" id="m2-prog">1/3</span></p>
+                        <p class="text-[8px] text-slate-400 mt-0.5">광산 개조 수준 3단계 이상 정렬</p>
+                    </div>
+                    <button onclick="claimMission(2)" id="m2-btn" class="px-2.5 py-1 bg-slate-950 border border-slate-700 text-slate-500 text-[8.5px] font-bold rounded cursor-not-allowed" disabled>보상 수령</button>
+                </div>
+
+                <div id="mission-3" class="bg-slate-900/60 p-1.5 rounded border border-slate-800 flex justify-between items-center">
+                    <div>
+                        <p class="text-[9.5px] font-black text-slate-200">일생역전 애호가 <span class="text-[8px] text-indigo-400" id="m3-prog">0/5</span></p>
+                        <p class="text-[8px] text-slate-400 mt-0.5">복권 도박을 누적 5회 이상 시도</p>
+                    </div>
+                    <button onclick="claimMission(3)" id="m3-btn" class="px-2.5 py-1 bg-slate-950 border border-slate-700 text-slate-500 text-[8.5px] font-bold rounded cursor-not-allowed" disabled>보상 수령</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 도감 Modal 팝업창 -->
+<div id="codexModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex justify-center items-center p-4">
+    <div class="bg-slate-900 border border-indigo-500/40 rounded-2xl p-4 max-w-md w-full shadow-2xl max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-3 border-b border-slate-800 pb-2">
+            <h2 class="text-sm font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-indigo-400"><i class="fa-solid fa-book-open mr-2"></i>운빨 초월 가디언/몬스터 도감</h2>
+            <button id="closeCodexBtn" class="text-slate-400 hover:text-white text-md"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="space-y-3 text-xs">
+            <div>
+                <h3 class="text-[10px] font-black text-rose-400 border-l-2 border-rose-500 pl-1.5 mb-1.5">👑 신화(Mythic) 레시피북</h3>
+                <div class="grid grid-cols-1 gap-1.5">
+                    <div class="bg-slate-950/70 p-2 rounded border border-rose-500/20">
+                        <p class="font-black text-rose-400 text-[10px]">디안 (냥법사)</p>
+                        <p class="text-[9px] text-slate-400">일정 타격 시 25% 확률로 우주 청색 드래곤(창천 청룡)으로 변신하여 전장의 한 구역을 쓸어버립니다.</p>
+                    </div>
+                    <div class="bg-slate-950/70 p-2 rounded border border-rose-500/20">
+                        <p class="font-black text-rose-400 text-[10px]">랜슬롯 (기사)</p>
+                        <p class="text-[9px] text-slate-400">포를 사출해 몬스터의 전체 체력 비례 고정 피해(% 데미지)를 주며 적들을 완전히 난타합니다.</p>
+                    </div>
+                    <div class="bg-slate-950/70 p-2 rounded border border-rose-500/20">
+                        <p class="font-black text-rose-400 text-[10px]">개구리 왕자</p>
+                        <p class="text-[9px] text-slate-400">왕자 각성을 누르면 25% 확률로 <b>지존 신급 초월 개구리 지존왕(황금성룡)</b>이 탄생하거나 물거품으로 소멸합니다.</p>
+                    </div>
+                    <div class="bg-slate-950/70 p-2 rounded border border-rose-500/20">
+                        <p class="font-black text-rose-400 text-[10px]">배트맨 (Bane)</p>
+                        <p class="text-[9px] text-slate-400">빛의 보랏빛 야구 배트를 맹렬하게 휘두르며 타격 자리에 일시 마비 스턴(스턴)을 박아버립니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- STREAMING_CHUNK: Web Audio API 오디오 모듈 설계 ---
+    let audioCtx = null;
+    let isSoundMuted = false;
+
+    function initAudio() {
+        if (audioCtx) return;
+        try {
+            const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtxClass) {
+                audioCtx = new AudioCtxClass();
+            }
+        } catch (e) {
+            console.warn("오디오 초기화 에러 무시:", e);
+        }
+    }
+
+    function playSound(type) {
+        initAudio();
+        if (!audioCtx || isSoundMuted) return;
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+        }
+        try {
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            const now = audioCtx.currentTime;
+
+            if (type === 'summon') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(320, now);
+                osc.frequency.exponentialRampToValueAtTime(800, now + 0.1);
+                gainNode.gain.setValueAtTime(0.08, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                osc.start(now); osc.stop(now + 0.1);
+            } else if (type === 'merge') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(260, now);
+                osc.frequency.exponentialRampToValueAtTime(1400, now + 0.35);
+                gainNode.gain.setValueAtTime(0.06, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.start(now); osc.stop(now + 0.35);
+            } else if (type === 'hit') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.setValueAtTime(40, now + 0.05);
+                gainNode.gain.setValueAtTime(0.02, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                osc.start(now); osc.stop(now + 0.05);
+            } else if (type === 'gold') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(950, now);
+                osc.frequency.setValueAtTime(1200, now + 0.04);
+                gainNode.gain.setValueAtTime(0.05, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                osc.start(now); osc.stop(now + 0.15);
+            } else if (type === 'gamble_fail') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.linearRampToValueAtTime(70, now + 0.3);
+                gainNode.gain.setValueAtTime(0.07, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.start(now); osc.stop(now + 0.3);
+            } else if (type === 'mythic_awaken') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(440, now);
+                osc.frequency.exponentialRampToValueAtTime(2000, now + 0.55);
+                gainNode.gain.setValueAtTime(0.12, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+                osc.start(now); osc.stop(now + 0.6);
+            } else if (type === 'upgrade') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.setValueAtTime(780, now + 0.07);
+                gainNode.gain.setValueAtTime(0.06, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                osc.start(now); osc.stop(now + 0.18);
+            } else if (type === 'damage') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.linearRampToValueAtTime(30, now + 0.2);
+                gainNode.gain.setValueAtTime(0.08, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                osc.start(now); osc.stop(now + 0.2);
+            }
+        } catch (e) {
+            console.warn("사운드 재생 에러 제어됨:", e);
+        }
+    }
+
+    // --- STREAMING_CHUNK: 핵심 게임 요소 및 데이터 정의 ---
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const goldDisplay = document.getElementById('gold');
+    const stoneDisplay = document.getElementById('luckyStone');
+    const hpDisplay = document.getElementById('hp');
+    const waveDisplay = document.getElementById('wave');
+    const msgDisplay = document.getElementById('msg');
+    const monsterCountDisplay = document.getElementById('monsterCount');
+    const speedBtn = document.getElementById('speedBtn');
+    const speedVal = document.getElementById('speedVal');
+    const summonBtn = document.getElementById('summonBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const unitDetailPanel = document.getElementById('unitDetailPanel');
+
+    let gold = 200;
+    let luckyStone = 10;
+    let hp = 20;
+    let wave = 1;
+    let gameSpeed = 1; 
+    let isWaveActive = false;
+    let waveTimer = 0;
+    let waveTimerActive = false;
+    let selectedSlotIndex = null;
+    let totalSummonCount = 0;
+    let gambleCount = 0;
+    let enemiesToSpawn = 0;
+
+    // 난이도 시스템
+    const DIFFICULTY_CONFIG = {
+        easy:       { label: '🌱 쉬움',   monstersPerWave: 7,  gold: 150, stones: 3, color: '#10b981', borderClass: 'border-emerald-600', bgClass: 'bg-emerald-950/60', textClass: 'text-emerald-400' },
+        normal:     { label: '⚔️ 보통',   monstersPerWave: 10, gold: 150, stones: 3, color: '#3b82f6', borderClass: 'border-blue-600',    bgClass: 'bg-blue-950/60',    textClass: 'text-blue-400'    },
+        hard:       { label: '💀 어려움', monstersPerWave: 12, gold: 150, stones: 3, color: '#f97316', borderClass: 'border-orange-600',  bgClass: 'bg-orange-950/60',  textClass: 'text-orange-400'  },
+        impossible: { label: '🔥 불가능', monstersPerWave: 15, gold: 150, stones: 3, color: '#ef4444', borderClass: 'border-rose-600',    bgClass: 'bg-rose-950/60',    textClass: 'text-rose-400'    }
+    };
+    const MAX_WAVE = 50;
+    let currentDifficulty = 'easy';
+    // 클리어한 난이도 목록 (localStorage 활용)
+    let clearedDifficulties = JSON.parse(localStorage.getItem('clearedDiffs') || '[]');
+
+    const GRID_COLS = 5;
+    const GRID_ROWS = 3;
+    const TOTAL_SLOTS = GRID_COLS * GRID_ROWS;
+    let gridSlots = Array(TOTAL_SLOTS).fill(null);
+
+    let enemies = [];
+    let projectiles = [];
+    let effects = [];
+    let decoParticles = [];
+
+    // 고대 고고학 유물 소장
+    let artifacts = {
+        clover: false,    // 도박 성공 확률 증가
+        scythe: false,    // 기사 및 신화 공격력 증폭
+        lens: false,      // 유닛 사거리 향상
+        goldBag: false    // 라운드 종료 추가 보상
+    };
+
+    let mineLevel = 1;
+    let mineTimer = 0;
+
+    let missions = [
+        { id: 0, title: "도둑단 동맹", target: 6, current: 0, rewardStone: 5, rewardGold: 100, completed: false },
+        { id: 1, title: "운명의 개구리", target: 1, current: 0, rewardStone: 10, rewardGold: 300, completed: false },
+        { id: 2, title: "탄광 재벌가", target: 3, current: 1, rewardStone: 8, rewardGold: 200, completed: false },
+        { id: 3, title: "일생역전 애호가", target: 5, current: 0, rewardStone: 6, rewardGold: 150, completed: false }
+    ];
+
+    // 원작의 고정 기원 닉네임과 성능
+    const UNIT_TYPES = {
+        COMMON: { name: '도둑냥이 밴디트', tier: 'COMMON', color: '#10b981', damage: 16, range: 130, bulletColor: '#34d399', level: 1, type: 'MAGE' },
+        RARE: { name: '보안관 셰리프', tier: 'RARE', color: '#3b82f6', damage: 38, range: 160, bulletColor: '#fde047', level: 1, type: 'STUN' },
+        EPIC: { name: '워머신 레일건', tier: 'EPIC', color: '#a855f7', damage: 98, range: 195, bulletColor: '#a855f7', level: 1, type: 'PHYSICAL' },
+        LEGENDARY: { name: '어둠 사냥꾼 베인', tier: 'LEGENDARY', color: '#f59e0b', damage: 295, range: 240, bulletColor: '#f97316', level: 1, type: 'PHYSICAL' },
+        
+        DIAN: { name: '디안 (냥법사)', tier: 'MYTHIC', color: '#ec4899', damage: 580, range: 210, bulletColor: '#f472b6', level: 1, type: 'MAGE' },
+        LANCELOT: { name: '랜슬롯 (은빛기사)', tier: 'MYTHIC', color: '#f43f5e', damage: 480, range: 220, bulletColor: '#38bdf8', level: 1, type: 'HP_PERCENT' },
+        FROG: { name: '개구리 왕자', tier: 'MYTHIC', color: '#22c55e', damage: 330, range: 180, bulletColor: '#4ade80', level: 1, type: 'GAMBLE' },
+        KING_FROG: { name: '황금 성룡', tier: 'GOD', color: '#eab308', damage: 2350, range: 310, bulletColor: '#facc15', level: 1, type: 'GOD' },
+        BANE: { name: '배트맨', tier: 'MYTHIC', color: '#6366f1', damage: 720, range: 230, bulletColor: '#c084fc', level: 1, type: 'STUN' }
+    };
+
+    const UPGRADE_COSTS = { COMMON: 100, RARE: 150, EPIC: 200, LEGENDARY: 300 };
+
+    // 수용 경로 S자 나선 트랙 설정
+    const PATH = [
+        { x: 30,  y: 30 },
+        { x: 470, y: 30 },
+        { x: 470, y: 470 },
+        { x: 30,  y: 470 },
+        { x: 30,  y: 110 },
+        { x: 410, y: 110 },
+        { x: 410, y: 390 },
+        { x: 90,  y: 390 },
+        { x: 90,  y: 250 },
+        { x: 130, y: 250 }
+    ];
+
+    const GRID_X_START = 150;
+    const GRID_Y_START = 210;
+    const GRID_SPACING_X = 50;
+    const GRID_SPACING_Y = 40;
+
+    function getSlotCoords(index) {
+        const row = Math.floor(index / GRID_COLS);
+        const col = index % GRID_COLS;
+        return {
+            x: GRID_X_START + col * GRID_SPACING_X,
+            y: GRID_Y_START + row * GRID_SPACING_Y
+        };
+    }
+
+    function showMsg(txt) {
+        msgDisplay.innerText = txt;
+    }
+
+    function getUnitDamage(tier, name) {
+        const base = UNIT_TYPES[name || tier].damage;
+        const level = UNIT_TYPES[name || tier].level || 1;
+        let dmg = Math.floor(base * Math.pow(1.15, level - 1));
+        
+        if (artifacts.scythe && (tier === 'EPIC' || tier === 'LEGENDARY' || tier === 'MYTHIC' || tier === 'GOD')) {
+            dmg = Math.floor(dmg * 1.25);
+        }
+        return dmg;
+    }
+
+    function getUnitRange(name) {
+        let r = UNIT_TYPES[name].range;
+        if (artifacts.lens) r += 20;
+        return r;
+    }
+
+    // --- STREAMING_CHUNK: 유닛 업그레이드 및 무기 공학 시스템 ---
+    function upgradeTier(tier) {
+        initAudio();
+        const cost = Math.floor(UPGRADE_COSTS[tier] * Math.pow(1.25, UNIT_TYPES[tier].level - 1));
+        if (gold < cost) {
+            showMsg("재단 업그레이드 비용이 부족합니다.");
+            return;
+        }
+        gold -= cost;
+        UNIT_TYPES[tier].level++;
+        playSound('upgrade');
+        showMsg(`[${UNIT_TYPES[tier].name}] 공격력 가중 강화! -> Lv.${UNIT_TYPES[tier].level}`);
+        updateUI();
+        
+        effects.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2 - 50,
+            text: `${UNIT_TYPES[tier].name} Lv.${UNIT_TYPES[tier].level}`,
+            color: UNIT_TYPES[tier].color,
+            life: 60
+        });
+    }
+
+    // --- STREAMING_CHUNK: 가디언 무작위 소환 프로시저 ---
+    function summonUnit() {
+        initAudio();
+        if (gold < 50) {
+            showMsg("소환 에너지(50G)가 모자랍니다.");
+            return;
+        }
+
+        const emptyIndices = [];
+        for (let i = 0; i < TOTAL_SLOTS; i++) {
+            if (gridSlots[i] === null) emptyIndices.push(i);
+        }
+
+        if (emptyIndices.length === 0) {
+            showMsg("대기 배치석에 여유가 없습니다! 가디언을 합성하십시오.");
+            return;
+        }
+
+        gold -= 50;
+        totalSummonCount++;
+
+        const rand = Math.random();
+        let tier = 'COMMON';
+        if (rand < 0.015) tier = 'LEGENDARY';
+        else if (rand < 0.09) tier = 'EPIC';
+        else if (rand < 0.35) tier = 'RARE';
+
+        const targetIndex = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+        const coords = getSlotCoords(targetIndex);
+
+        gridSlots[targetIndex] = {
+            tier: tier,
+            name: tier,
+            attackCooldown: 0,
+            animScale: 0.1,
+            pulseTimer: Math.random() * 10,
+            aimAngle: -Math.PI / 2,
+            targetEnemy: null,
+            dianTransformTimer: 0
+        };
+
+        for (let k = 0; k < 10; k++) {
+            effects.push({
+                type: 'sparkle',
+                x: coords.x,
+                y: coords.y,
+                vx: (Math.random() - 0.5) * 6,
+                vy: (Math.random() - 0.5) * 6,
+                color: UNIT_TYPES[tier].color,
+                life: 25
+            });
+        }
+        effects.push({
+            x: coords.x,
+            y: coords.y - 18,
+            text: `${UNIT_TYPES[tier].name}`,
+            color: UNIT_TYPES[tier].color,
+            life: 45
+        });
+
+        playSound('summon');
+        showMsg(`[${UNIT_TYPES[tier].name}] 소환 진입!`);
+        
+        checkMissions();
+        updateUI();
+    }
+
+    // --- STREAMING_CHUNK: 신화 유닛 융합 수립 ---
+    function craftMythic(mythicId) {
+        initAudio();
+        
+        let requiredNames = [];
+        let costStones = 0;
+        
+        if (mythicId === 'DIAN') {
+            requiredNames = ['COMMON', 'RARE'];
+            costStones = 5;
+        } else if (mythicId === 'LANCELOT') {
+            requiredNames = ['RARE', 'EPIC'];
+            costStones = 8;
+        } else if (mythicId === 'FROG') {
+            requiredNames = ['COMMON', 'EPIC'];
+            costStones = 6;
+        } else if (mythicId === 'BANE') {
+            requiredNames = ['LEGENDARY', 'COMMON'];
+            costStones = 10;
+        }
+
+        if (luckyStone < costStones) {
+            showMsg(`조합용 행운석이 부족합니다. (필요: ${costStones}개)`);
+            return;
+        }
+
+        let foundIndices = [];
+        for (let req of requiredNames) {
+            let foundIdx = -1;
+            for (let i = 0; i < TOTAL_SLOTS; i++) {
+                if (gridSlots[i] && gridSlots[i].name === req && !foundIndices.includes(i)) {
+                    foundIdx = i;
+                    break;
+                }
+            }
+            if (foundIdx !== -1) {
+                foundIndices.push(foundIdx);
+            }
+        }
+
+        if (foundIndices.length < requiredNames.length) {
+            showMsg("조합에 요구되는 하위 가디언 재료가 부족합니다.");
+            return;
+        }
+
+        const spawnSlot = foundIndices[foundIndices.length - 1];
+        const coords = getSlotCoords(spawnSlot);
+
+        foundIndices.forEach(idx => {
+            gridSlots[idx] = null;
+        });
+        luckyStone -= costStones;
+
+        gridSlots[spawnSlot] = {
+            tier: 'MYTHIC',
+            name: mythicId,
+            attackCooldown: 0,
+            animScale: 0.1,
+            pulseTimer: Math.random() * 10,
+            aimAngle: -Math.PI / 2,
+            targetEnemy: null,
+            dianTransformTimer: 0
+        };
+
+        for (let k = 0; k < 20; k++) {
+            effects.push({
+                type: 'sparkle',
+                x: coords.x,
+                y: coords.y,
+                vx: (Math.random() - 0.5) * 10,
+                vy: (Math.random() - 0.5) * 10,
+                color: UNIT_TYPES[mythicId].color,
+                life: 40
+            });
+        }
+        effects.push({
+            x: coords.x,
+            y: coords.y - 20,
+            text: `★신화 탄생: ${UNIT_TYPES[mythicId].name}★`,
+            color: '#f43f5e',
+            life: 60
+        });
+
+        playSound('mythic_awaken');
+        showMsg(`신화조합 격상! [${UNIT_TYPES[mythicId].name}] 배치 완료.`);
+        
+        missions[1].current = 1;
+        checkMissions();
+        updateUI();
+        if (selectedSlotIndex !== null) selectSlot(selectedSlotIndex);
+    }
+
+    // --- STREAMING_CHUNK: 복권 도박 판정 엔진 ---
+    function tryGamble(gambleType) {
+        initAudio();
+        if (gambleType === 'GOLD') {
+            if (gold < 100) {
+                showMsg("도박 복권 가동 자금 100G가 부족합니다.");
+                return;
+            }
+            gold -= 100;
+            gambleCount++;
+            
+            const r = Math.random();
+            let succChance = 0.55;
+            if (artifacts.clover) succChance += 0.10;
+
+            if (Math.random() < succChance) {
+                let tier = 'COMMON';
+                let randRoll = Math.random();
+                if (randRoll < 0.08) tier = 'EPIC';
+                else if (randRoll < 0.35) tier = 'RARE';
+
+                summonSpecifUnit(tier);
+                playSound('summon');
+                showMsg(`[복권 성공!] ${UNIT_TYPES[tier].name} 수급 완료!`);
+            } else {
+                playSound('gamble_fail');
+                showMsg("[복권 낙첨] 아무것도 당첨되지 않았습니다...");
+            }
+        } else if (gambleType === 'STONE') {
+            if (luckyStone < 4) {
+                showMsg("황금 복권용 행운석 4개가 부족합니다.");
+                return;
+            }
+            luckyStone -= 4;
+            gambleCount++;
+
+            const r = Math.random();
+            let succChance = 0.50;
+            if (artifacts.clover) succChance += 0.10;
+
+            if (Math.random() < succChance) {
+                let rRoll = Math.random();
+                let name = 'EPIC';
+                let tier = 'EPIC';
+                
+                if (rRoll < 0.10) {
+                    name = 'DIAN';
+                    tier = 'MYTHIC';
+                } else if (rRoll < 0.35) {
+                    name = 'LEGENDARY';
+                    tier = 'LEGENDARY';
+                }
+
+                summonSpecifUnit(tier, name);
+                playSound('mythic_awaken');
+                showMsg(`[스톤 잭팟!] 최고급 유닛 획득: ${UNIT_TYPES[name].name}`);
+            } else {
+                playSound('gamble_fail');
+                showMsg("[스톤 낙첨] 기도가 부족했습니다.");
+            }
+        }
+        
+        missions[3].current = gambleCount;
+        checkMissions();
+        updateUI();
+    }
+
+    function summonSpecifUnit(tier, name) {
+        const emptyIndices = [];
+        for (let i = 0; i < TOTAL_SLOTS; i++) {
+            if (gridSlots[i] === null) emptyIndices.push(i);
+        }
+        if (emptyIndices.length === 0) {
+            showMsg("대기 슬롯 만석으로 자원을 일부 회수하고 유닛을 소멸 수용했습니다.");
+            gold += 40;
+            return;
+        }
+        const targetIndex = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+        gridSlots[targetIndex] = {
+            tier: tier,
+            name: name || tier,
+            attackCooldown: 0,
+            animScale: 0.1,
+            pulseTimer: Math.random() * 10,
+            aimAngle: -Math.PI / 2,
+            targetEnemy: null,
+            dianTransformTimer: 0
+        };
+    }
+
+    // --- STREAMING_CHUNK: 광산 개발 및 무작위 고대 유물 소집 ---
+    function upgradeMine() {
+        initAudio();
+        const cost = Math.floor(120 * Math.pow(1.5, mineLevel - 1));
+        if (gold < cost) {
+            showMsg("광산 개발 골드가 부족합니다.");
+            return;
+        }
+        gold -= cost;
+        mineLevel++;
+        playSound('upgrade');
+        showMsg(`[탄광 개발] 광산 레벨업 완수! (현재 Lv.${mineLevel})`);
+        
+        missions[2].current = mineLevel;
+        checkMissions();
+        updateUI();
+    }
+
+    function buyArtifact() {
+        initAudio();
+        if (luckyStone < 12) {
+            showMsg("유물 고고학 가챠용 행운석 12개가 부족합니다.");
+            return;
+        }
+        luckyStone -= 12;
+        playSound('mythic_awaken');
+
+        const unacquired = [];
+        if (!artifacts.clover) unacquired.push('clover');
+        if (!artifacts.scythe) unacquired.push('scythe');
+        if (!artifacts.lens) unacquired.push('lens');
+        if (!artifacts.goldBag) unacquired.push('goldBag');
+
+        if (unacquired.length === 0) {
+            showMsg("이미 전설적인 모든 가보 유물을 발굴했습니다! 행운석을 환불합니다.");
+            luckyStone += 12;
+            return;
+        }
+
+        const picked = unacquired[Math.floor(Math.random() * unacquired.length)];
+        artifacts[picked] = true;
+
+        let artName = "";
+        let artEff = "";
+        if (picked === 'clover') { artName = "네잎클로버"; artEff = "인게임 뽑기 도박 성공 확률 +10% 가중"; }
+        else if (picked === 'scythe') { artName = "사신의 낫"; artEff = "영웅 이상 공격 파괴력 +25% 증폭"; }
+        else if (picked === 'lens') { artName = "렌즈"; artEff = "모든 가디언들의 타격 반경 +20px 확장"; }
+        else if (picked === 'goldBag') { artName = "황금 주머니"; artEff = "웨이브 클리어 보상금 +50G 가중"; }
+
+        effects.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2 - 30,
+            text: `보물 발굴: [${artName}]`,
+            color: '#f59e0b',
+            life: 80
+        });
+
+        showMsg(`유물 획득! [${artName}] 장착 가동.`);
+        updateUI();
+    }
+
+    // --- STREAMING_CHUNK: 업적 미션 실시간 체킹 프로토콜 ---
+    function checkMissions() {
+        let commonCount = 0;
+        for (let i = 0; i < TOTAL_SLOTS; i++) {
+            if (gridSlots[i] && gridSlots[i].name === 'COMMON') commonCount++;
+        }
+        missions[0].current = commonCount;
+
+        missions.forEach((m, idx) => {
+            const prog = document.getElementById(`m${idx}-prog`);
+            const btn = document.getElementById(`m${idx}-btn`);
+            if (prog && btn) {
+                prog.innerText = `${Math.min(m.current, m.target)}/${m.target}`;
+                if (m.current >= m.target && !m.completed) {
+                    btn.classList.remove('bg-slate-950', 'text-slate-500', 'cursor-not-allowed');
+                    btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500', 'text-white', 'cursor-pointer');
+                    btn.removeAttribute('disabled');
+                    document.getElementById('missionBadge').classList.remove('hidden');
+                } else if (m.completed) {
+                    btn.innerText = "수령 완료";
+                    btn.classList.remove('bg-emerald-600', 'text-white');
+                    btn.classList.add('bg-slate-800', 'text-slate-500', 'cursor-not-allowed');
+                    btn.setAttribute('disabled', 'true');
+                }
+            }
+        });
+    }
+
+    function claimMission(idx) {
+        initAudio();
+        const m = missions[idx];
+        if (m.current >= m.target && !m.completed) {
+            m.completed = true;
+            gold += m.rewardGold;
+            luckyStone += m.rewardStone;
+            playSound('gold');
+            showMsg(`[업적 수령 완료] ${m.title} 클리어! (+${m.rewardGold}G / +${m.rewardStone}석)`);
+            
+            let anyPending = false;
+            missions.forEach(ms => {
+                if (ms.current >= ms.target && !ms.completed) anyPending = true;
+            });
+            if (!anyPending) {
+                document.getElementById('missionBadge').classList.add('hidden');
+            }
+
+            checkMissions();
+            updateUI();
+        }
+    }
+
+    // --- STREAMING_CHUNK: 터치 및 슬롯 마우스 판정부 ---
+    function handleCanvasInteract(clientX, clientY) {
+        initAudio();
+        const rect = canvas.getBoundingClientRect();
+        const touchX = (clientX - rect.left) * (canvas.width / rect.width);
+        const touchY = (clientY - rect.top) * (canvas.height / rect.height);
+
+        for (let i = 0; i < TOTAL_SLOTS; i++) {
+            const coords = getSlotCoords(i);
+            const dist = Math.hypot(touchX - coords.x, touchY - coords.y);
+            if (dist < 22) {
+                selectSlot(i);
+                return;
+            }
+        }
+        selectedSlotIndex = null;
+        unitDetailPanel.classList.add('hidden');
+    }
+
+    canvas.addEventListener('mousedown', function(e) {
+        handleCanvasInteract(e.clientX, e.clientY);
+    });
+
+    canvas.addEventListener('touchstart', function(e) {
+        if (e.touches.length > 0) {
+            e.preventDefault();
+            handleCanvasInteract(e.touches[0].clientX, e.touches[0].clientY);
+        }
+    }, { passive: false });
+
+    // --- STREAMING_CHUNK: 가디언 결속 탭 및 합성 진화 프로토콜 ---
+    function selectSlot(index) {
+        const clickedUnit = gridSlots[index];
+
+        if (selectedSlotIndex === null) {
+            if (clickedUnit) {
+                selectedSlotIndex = index;
+                showUnitDetail(index);
+                playSound('hit');
+            }
+        } else {
+            const firstUnit = gridSlots[selectedSlotIndex];
+            if (selectedSlotIndex === index) {
+                selectedSlotIndex = null;
+                unitDetailPanel.classList.add('hidden');
+                return;
+            }
+
+            if (firstUnit && clickedUnit && firstUnit.tier === clickedUnit.tier && firstUnit.tier !== 'MYTHIC' && firstUnit.tier !== 'GOD') {
+                let nextTier = 'RARE';
+                if (firstUnit.tier === 'RARE') nextTier = 'EPIC';
+                else if (firstUnit.tier === 'EPIC') nextTier = 'LEGENDARY';
+
+                const coords2 = getSlotCoords(index);
+
+                for (let k = 0; k < 18; k++) {
+                    effects.push({
+                        type: 'sparkle',
+                        x: coords2.x,
+                        y: coords2.y,
+                        vx: (Math.random() - 0.5) * 8,
+                        vy: (Math.random() - 0.5) * 8,
+                        color: UNIT_TYPES[nextTier].color,
+                        life: 30
+                    });
+                }
+                effects.push({
+                    x: coords2.x,
+                    y: coords2.y - 20,
+                    text: `합성 진화! ${UNIT_TYPES[nextTier].name}`,
+                    color: UNIT_TYPES[nextTier].color,
+                    life: 50
+                });
+
+                gridSlots[index] = {
+                    tier: nextTier,
+                    name: nextTier,
+                    attackCooldown: 0,
+                    animScale: 0.2,
+                    pulseTimer: Math.random() * 10,
+                    aimAngle: -Math.PI / 2,
+                    targetEnemy: null,
+                    dianTransformTimer: 0
+                };
+                gridSlots[selectedSlotIndex] = null;
+                selectedSlotIndex = null;
+                unitDetailPanel.classList.add('hidden');
+
+                playSound('merge');
+                showMsg(`합성 가동! 상위 [${UNIT_TYPES[nextTier].name}] 가디언이 배치됩니다.`);
+                checkMissions();
+                updateUI();
+            } else {
+                selectedSlotIndex = index;
+                showUnitDetail(index);
+                playSound('hit');
+            }
+        }
+    }
+
+    function showUnitDetail(index) {
+        const u = gridSlots[index];
+        if (!u) {
+            unitDetailPanel.classList.add('hidden');
+            return;
+        }
+        const meta = UNIT_TYPES[u.name];
+        
+        unitDetailPanel.classList.remove('hidden');
+        
+        const icon = document.getElementById('detailIcon');
+        icon.innerText = meta.name.slice(0,2);
+        icon.style.color = meta.color;
+        icon.style.borderColor = meta.color;
+        
+        document.getElementById('detailName').innerText = `${meta.name} (Lv.${meta.level || 1})`;
+        
+        let typTxt = "물리 사격";
+        let typCol = "bg-purple-900 text-purple-200";
+        if (meta.type === 'MAGE') { typTxt = "마법 속성"; typCol = "bg-rose-900 text-rose-200"; }
+        else if (meta.type === 'STUN') { typTxt = "빙결 스턴"; typCol = "bg-blue-900 text-blue-200"; }
+        else if (meta.type === 'HP_PERCENT') { typTxt = "보스 타격(%뎀)"; typCol = "bg-red-900 text-red-100"; }
+        else if (meta.type === 'GAMBLE') { typTxt = "일생 복권"; typCol = "bg-emerald-900 text-emerald-100"; }
+        else if (meta.type === 'GOD') { typTxt = "천상 성룡"; typCol = "bg-yellow-900 text-yellow-100 text-glow-god"; }
+        
+        const typeSpan = document.getElementById('detailType');
+        typeSpan.innerText = typTxt;
+        typeSpan.className = `text-[8px] px-1.5 py-0.2 rounded font-bold ${typCol}`;
+
+        const range = getUnitRange(u.name);
+        document.getElementById('detailDmg').innerText = `공격력: ${getUnitDamage(u.tier, u.name)} / 사거리: ${range}px`;
+
+        const frogBtn = document.getElementById('awakenFrogBtn');
+        if (u.name === 'FROG') {
+            frogBtn.classList.remove('hidden');
+            frogBtn.onclick = function() { triggerFrogAwaken(index); };
+        } else {
+            frogBtn.classList.add('hidden');
+        }
+
+        let retGold = 25;
+        let retStone = 0;
+        if (u.tier === 'RARE') { retGold = 60; }
+        else if (u.tier === 'EPIC') { retGold = 120; }
+        else if (u.tier === 'LEGENDARY') { retGold = 250; retStone = 1; }
+        else if (u.tier === 'MYTHIC') { retGold = 400; retStone = 3; }
+        else if (u.tier === 'GOD') { retGold = 1000; retStone = 15; }
+
+        const sellBtn = document.getElementById('sellUnitBtn');
+        document.getElementById('sellReturnVal').innerText = `+${retGold}G` + (retStone > 0 ? ` / +${retStone}석` : '');
+        
+        sellBtn.onclick = function() {
+            gridSlots[index] = null;
+            selectedSlotIndex = null;
+            gold += retGold;
+            luckyStone += retStone;
+            playSound('gold');
+            showMsg(`유닛을 전장에서 해체 및 수거했습니다. (+${retGold}G 수급)`);
+            unitDetailPanel.classList.add('hidden');
+            checkMissions();
+            updateUI();
+        };
+    }
+
+    // --- STREAMING_CHUNK: 개구리 왕자 운명 각성 찬스 ---
+    function triggerFrogAwaken(index) {
+        initAudio();
+        if (luckyStone < 3) {
+            showMsg("각성에 필요한 행운석 3개가 부족합니다.");
+            return;
+        }
+        luckyStone -= 3;
+        const coords = getSlotCoords(index);
+
+        const isSuccess = Math.random() < 0.25; // 25% 성공률
+
+        if (isSuccess) {
+            gridSlots[index] = {
+                tier: 'GOD',
+                name: 'KING_FROG',
+                attackCooldown: 0,
+                animScale: 0.1,
+                pulseTimer: Math.random() * 10,
+                aimAngle: -Math.PI / 2,
+                targetEnemy: null
+            };
+            playSound('mythic_awaken');
+            showMsg("★대성공! 개구리 왕자가 25%의 기적으로 황금 천상 성룡으로 각성 수립되었습니다!★");
+            
+            for (let k = 0; k < 35; k++) {
+                effects.push({
+                    type: 'sparkle',
+                    x: coords.x,
+                    y: coords.y,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: (Math.random() - 0.5) * 12,
+                    color: '#eab308',
+                    life: 55
+                });
+            }
+            effects.push({
+                x: coords.x,
+                y: coords.y - 25,
+                text: "✨초월 황금 성룡 승격✨",
+                color: '#eab308',
+                life: 90
+            });
+        } else {
+            gridSlots[index] = null;
+            selectedSlotIndex = null;
+            unitDetailPanel.classList.add('hidden');
+            playSound('gamble_fail');
+            showMsg("[소멸] 왕자가 각성 도전에 실패하여 물거품으로 승화되었습니다...");
+            
+            for (let k = 0; k < 15; k++) {
+                effects.push({
+                    type: 'sparkle',
+                    x: coords.x,
+                    y: coords.y,
+                    vx: (Math.random() - 0.5) * 5,
+                    vy: (Math.random() - 0.5) * 5,
+                    color: '#94a3b8',
+                    life: 20
+                });
+            }
+        }
+        checkMissions();
+        updateUI();
+    }
+
+    // --- STREAMING_CHUNK: 웨이브 실행부 설정 ---
+    function startWave() {
+        initAudio();
+        if (isWaveActive) return;
+        isWaveActive = true;
+        waveTimer = 0;
+        waveTimerActive = true;
+        showMsg(`[웨이브 ${wave}] 포털에서 생명체가 흘러나옵니다.`);
+        playSound('upgrade');
+
+        const cfg = DIFFICULTY_CONFIG[currentDifficulty];
+        const spawnCount = cfg.monstersPerWave;
+        enemiesToSpawn = spawnCount;
+        const enemyMaxHp = Math.floor(40 + Math.pow(wave, 1.95) * 16);
+        
+        for (let i = 0; i < spawnCount; i++) {
+            setTimeout(() => {
+                if (!isWaveActive) return;
+                
+                let monsterType = 'normal';
+                let speedMultiplier = 1;
+                let scaleRadius = 11;
+                let hpFactor = 1;
+                let goldFactor = 1;
+
+                if (wave % 5 === 0 && i === 0) {
+                    monsterType = 'boss';
+                    hpFactor = 5.0;
+                    scaleRadius = 18;
+                    speedMultiplier = 0.5;
+                    goldFactor = 4;
+                } else if (i % 3 === 0 && i !== 0) {
+                    monsterType = 'speedy';
+                    speedMultiplier = 1.4;
+                    hpFactor = 0.75;
+                    scaleRadius = 9;
+                    goldFactor = 1.2;
+                }
+
+                enemies.push({
+                    pathIndex: 0,
+                    x: PATH[0].x,
+                    y: PATH[0].y,
+                    hp: Math.floor(enemyMaxHp * hpFactor),
+                    maxHp: Math.floor(enemyMaxHp * hpFactor),
+                    speed: (0.9 + (wave * 0.04) + Math.random() * 0.1) * speedMultiplier,
+                    radius: scaleRadius,
+                    goldValue: Math.floor((10 + Math.floor(wave * 1.5)) * goldFactor),
+                    type: monsterType,
+                    animOffset: Math.random() * 100
+                });
+
+                if (enemiesToSpawn > 0) {
+                    enemiesToSpawn--;
+                }
+            }, i * (600 / gameSpeed));
+        }
+        updateUI();
+    }
+
+    // 10초 경과 후 다음 웨이브 몬스터 강제 소환
+    function spawnNextWaveForced() {
+        const nextWave = wave + 1;
+        const cfg = DIFFICULTY_CONFIG[currentDifficulty];
+        const spawnCount = cfg.monstersPerWave;
+        const enemyMaxHp = Math.floor(40 + Math.pow(nextWave, 1.95) * 16);
+        enemiesToSpawn += spawnCount;
+
+        for (let i = 0; i < spawnCount; i++) {
+            setTimeout(() => {
+                if (!isWaveActive) return;
+                let monsterType = 'normal';
+                let speedMultiplier = 1;
+                let scaleRadius = 11;
+                let hpFactor = 1;
+                let goldFactor = 1;
+                if (nextWave % 5 === 0 && i === 0) {
+                    monsterType = 'boss'; hpFactor = 5.0; scaleRadius = 18; speedMultiplier = 0.5; goldFactor = 4;
+                } else if (i % 3 === 0 && i !== 0) {
+                    monsterType = 'speedy'; speedMultiplier = 1.4; hpFactor = 0.75; scaleRadius = 9; goldFactor = 1.2;
+                }
+                enemies.push({
+                    pathIndex: 0,
+                    x: PATH[0].x, y: PATH[0].y,
+                    hp: Math.floor(enemyMaxHp * hpFactor),
+                    maxHp: Math.floor(enemyMaxHp * hpFactor),
+                    speed: (0.9 + (nextWave * 0.04) + Math.random() * 0.1) * speedMultiplier,
+                    radius: scaleRadius,
+                    goldValue: Math.floor((10 + Math.floor(nextWave * 1.5)) * goldFactor),
+                    type: monsterType,
+                    animOffset: Math.random() * 100
+                });
+                enemiesToSpawn--;
+            }, i * (600 / gameSpeed));
+        }
+
+        wave = nextWave;
+        waveTimer = 0;
+        waveTimerActive = true;
+        updateUI();
+    }
+
+    function moveTowards(obj, target, speed) {
+        const dx = target.x - obj.x;
+        const dy = target.y - obj.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist <= speed) {
+            obj.x = target.x;
+            obj.y = target.y;
+            return true;
+        } else {
+            obj.x += (dx / dist) * speed;
+            obj.y += (dy / dist) * speed;
+            return false;
+        }
+    }
+
+    // --- STREAMING_CHUNK: 몬스터 및 전장 전투 업데이트 엔진 ---
+    function updateEnemies() {
+        const effectiveSpeed = gameSpeed;
+        for (let i = enemies.length - 1; i >= 0; i--) {
+            const enemy = enemies[i];
+            const targetPoint = PATH[enemy.pathIndex + 1];
+
+            if (!targetPoint) {
+                hp--;
+                enemies.splice(i, 1);
+                playSound('damage');
+                updateUI();
+                if (hp <= 0) gameOver();
+                continue;
+            }
+
+            const arrived = moveTowards(enemy, targetPoint, enemy.speed * effectiveSpeed);
+            if (arrived) {
+                enemy.pathIndex++;
+                if (enemy.pathIndex >= PATH.length - 1) {
+                    hp--;
+                    for (let s = 0; s < 10; s++) {
+                        effects.push({
+                            type: 'sparkle',
+                            x: 130,
+                            y: 250,
+                            vx: (Math.random() - 0.5) * 6,
+                            vy: (Math.random() - 0.5) * 6,
+                            color: '#ef4444',
+                            life: 25
+                        });
+                    }
+                    enemies.splice(i, 1);
+                    playSound('damage');
+                    updateUI();
+                    if (hp <= 0) gameOver();
+                }
+            }
+        }
+    }
+
+    function updateCombat() {
+        const step = gameSpeed;
+        
+        // 웨이브 타이머: 10초 후 다음 웨이브 강제 시작
+        if (waveTimerActive && isWaveActive) {
+            waveTimer += 0.016 * step;
+            if (waveTimer >= 10) {
+                waveTimerActive = false;
+                // 아직 웨이브가 끝나지 않았으면 강제로 다음 웨이브 소환
+                if (enemiesToSpawn > 0 || enemies.length > 0) {
+                    const nextWaveNum = wave + 1;
+                    showMsg(`⚠️ 10초 경과! 웨이브 ${nextWaveNum} 몬스터가 강제 출현합니다!`);
+                    spawnNextWaveForced();
+                }
+            }
+        }
+
+        mineTimer += 0.016 * step;
+        if (mineTimer >= 1.0) {
+            mineTimer = 0;
+            const rate = 1 + (mineLevel - 1) * 2;
+            gold += rate;
+            
+            const stoneChance = 0.04 + (mineLevel * 0.01);
+            if (Math.random() < stoneChance) {
+                luckyStone++;
+                effects.push({
+                    x: 150 + Math.random()*200,
+                    y: 210 + Math.random()*100,
+                    text: "+1 행운석 발굴!",
+                    color: '#f43f5e',
+                    life: 50
+                });
+            }
+            updateUI();
+        }
+
+        for (let i = 0; i < TOTAL_SLOTS; i++) {
+            const unit = gridSlots[i];
+            if (!unit) continue;
+
+            unit.pulseTimer += 0.04 * step;
+
+            if (unit.animScale < 1) {
+                unit.animScale += 0.08 * step;
+                if (unit.animScale > 1) unit.animScale = 1;
+            }
+
+            if (unit.attackCooldown > 0) {
+                unit.attackCooldown -= step;
+            }
+
+            const coords = getSlotCoords(i);
+            let bestTarget = null;
+            let maxProgress = -1;
+            const range = getUnitRange(unit.name);
+
+            for (let j = 0; j < enemies.length; j++) {
+                const enemy = enemies[j];
+                const dist = Math.hypot(coords.x - enemy.x, coords.y - enemy.y);
+                if (dist <= range) {
+                    const progress = enemy.pathIndex * 1000 + (enemy.x + enemy.y);
+                    if (progress > maxProgress) {
+                        maxProgress = progress;
+                        bestTarget = enemy;
+                    }
+                }
+            }
+
+            if (unit.name === 'DIAN') {
+                if (unit.dianTransformTimer > 0) {
+                    unit.dianTransformTimer -= step;
+                }
+            }
+
+            if (bestTarget) {
+                unit.targetEnemy = bestTarget;
+                const targetAngle = Math.atan2(bestTarget.y - coords.y, bestTarget.x - coords.x);
+                let angleDiff = targetAngle - unit.aimAngle;
+                while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+                while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
+                unit.aimAngle += angleDiff * 0.25 * step;
+
+                if (unit.attackCooldown <= 0) {
+                    let baseDmg = getUnitDamage(unit.tier, unit.name);
+                    
+                    if (unit.name === 'DIAN' && unit.dianTransformTimer > 0) {
+                        baseDmg = Math.floor(baseDmg * 2.5);
+                    }
+
+                    if (unit.name === 'LANCELOT' && bestTarget.type === 'boss') {
+                        baseDmg += Math.floor(bestTarget.maxHp * 0.04);
+                    }
+
+                    projectiles.push({
+                        startX: coords.x,
+                        startY: coords.y,
+                        target: bestTarget,
+                        x: coords.x,
+                        y: coords.y,
+                        damage: baseDmg,
+                        color: UNIT_TYPES[unit.name].bulletColor,
+                        speed: 13 * gameSpeed,
+                        name: unit.name
+                    });
+
+                    let cooldown = 38;
+                    if (unit.name === 'BANE') cooldown = 14; 
+                    else if (unit.name === 'KING_FROG') cooldown = 20; 
+                    else if (unit.name === 'LEGENDARY') cooldown = 30;
+
+                    unit.attackCooldown = cooldown;
+
+                    if (unit.name === 'DIAN' && unit.dianTransformTimer <= 0) {
+                        if (Math.random() < 0.15) {
+                            unit.dianTransformTimer = 180;
+                            effects.push({
+                                x: coords.x,
+                                y: coords.y - 25,
+                                text: "창천의 청룡 진화 강림!",
+                                color: '#38bdf8',
+                                life: 60
+                            });
+                        }
+                    }
+                }
+            } else {
+                unit.targetEnemy = null;
+                unit.aimAngle += 0.02 * step;
+            }
+        }
+
+        for (let i = projectiles.length - 1; i >= 0; i--) {
+            const proj = projectiles[i];
+            if (!enemies.includes(proj.target)) {
+                projectiles.splice(i, 1);
+                continue;
+            }
+
+            const hitArrived = moveTowards(proj, proj.target, proj.speed);
+            if (hitArrived) {
+                proj.target.hp -= proj.damage;
+                playSound('hit');
+
+                for (let s = 0; s < 4; s++) {
+                    effects.push({
+                        type: 'sparkle',
+                        x: proj.target.x,
+                        y: proj.target.y,
+                        vx: (Math.random() - 0.5) * 4,
+                        vy: (Math.random() - 0.5) * 4,
+                        color: proj.color,
+                        life: 14
+                    });
+                }
+
+                if (proj.name === 'BANE' || proj.name === 'RARE') {
+                    proj.target.speed = Math.max(0.2, proj.target.speed - 0.25);
+                }
+
+                if (proj.target.hp <= 0) {
+                    const index = enemies.indexOf(proj.target);
+                    if (index > -1) {
+                        gold += proj.target.goldValue;
+                        playSound('gold');
+                        
+                        effects.push({
+                            x: proj.target.x,
+                            y: proj.target.y - 12,
+                            text: `+${proj.target.goldValue}G`,
+                            color: '#eab308',
+                            life: 35
+                        });
+
+                        if (proj.target.type === 'boss') {
+                            luckyStone += 3;
+                            playSound('mythic_awaken');
+                            effects.push({
+                                x: proj.target.x,
+                                y: proj.target.y - 28,
+                                text: `★ 보스 처치보상 행운석 +3 ★`,
+                                color: '#f43f5e',
+                                life: 60
+                            });
+                        }
+
+                        enemies.splice(index, 1);
+                        updateUI();
+                    }
+                }
+                projectiles.splice(i, 1);
+            }
+        }
+
+        if (isWaveActive && enemies.length === 0 && enemiesToSpawn === 0) {
+            isWaveActive = false;
+            waveTimerActive = false;
+            waveTimer = 0;
+            wave++;
+            
+            // 50웨이브 클리어 — 게임 승리!
+            if (wave > MAX_WAVE) {
+                handleVictory();
+                return;
+            }
+
+            let waveBonusGold = 100;
+            if (artifacts.goldBag) waveBonusGold += 50;
+
+            gold += waveBonusGold;
+            luckyStone += 1;
+            
+            playSound('gold');
+            showMsg(`보너스 배급 완료! (+${waveBonusGold}골드 / +1스톤) [${wave-1}/${MAX_WAVE}웨이브 클리어]`);
+            updateUI();
+        }
+    }
+
+    function updateEffects() {
+        const step = gameSpeed;
+        for (let i = effects.length - 1; i >= 0; i--) {
+            const eff = effects[i];
+            eff.life -= step;
+
+            if (eff.type === 'sparkle') {
+                eff.x += eff.vx * step;
+                eff.y += eff.vy * step;
+            } else {
+                eff.y -= 0.6 * step;
+            }
+
+            if (eff.life <= 0) {
+                effects.splice(i, 1);
+            }
+        }
+
+        if (Math.random() < 0.12) {
+            decoParticles.push({
+                x: Math.random() * canvas.width,
+                y: canvas.height + 10,
+                speed: 0.4 + Math.random() * 0.8,
+                size: 1 + Math.random() * 1.5,
+                opacity: 0.15 + Math.random() * 0.4
+            });
+        }
+        for (let i = decoParticles.length - 1; i >= 0; i--) {
+            const p = decoParticles[i];
+            p.y -= p.speed;
+            if (p.y < -10) {
+                decoParticles.splice(i, 1);
+            }
+        }
+    }
+
+    function updateUI() {
+        goldDisplay.innerText = Math.floor(gold);
+        stoneDisplay.innerText = luckyStone;
+        hpDisplay.innerText = hp;
+        monsterCountDisplay.innerText = `${enemies.length} / 50`;
+        waveDisplay.innerText = `${wave} / ${MAX_WAVE}`;
+
+        // 난이도 배지 업데이트
+        const cfg = DIFFICULTY_CONFIG[currentDifficulty];
+        const badge = document.getElementById('diffBadge');
+        if (badge) {
+            badge.innerText = cfg.label;
+            badge.className = `text-[8px] font-black px-2 py-1 rounded border ${cfg.borderClass} ${cfg.bgClass} ${cfg.textClass}`;
+        }
+
+        document.getElementById('mineGoldRate').innerText = 1 + (mineLevel - 1) * 2;
+        document.getElementById('mineStoneChance').innerText = 4 + mineLevel;
+        document.getElementById('mineUpgradeCost').innerText = `${Math.floor(120 * Math.pow(1.5, mineLevel - 1))}G`;
+
+        let activeArts = [];
+        if (artifacts.clover) activeArts.push("클로버🍀");
+        if (artifacts.scythe) activeArts.push("낫💀");
+        if (artifacts.lens) activeArts.push("렌즈👁️");
+        if (artifacts.goldBag) activeArts.push("자루💰");
+        document.getElementById('activeArtifactsText').innerText = activeArts.length > 0 ? `소장 유물: ${activeArts.join(", ")}` : "장착 유물 없음";
+
+        Object.keys(UPGRADE_COSTS).forEach(tier => {
+            const meta = UNIT_TYPES[tier];
+            const nextCost = Math.floor(UPGRADE_COSTS[tier] * Math.pow(1.25, meta.level - 1));
+            document.getElementById(`lvl${tier}`).innerText = `Lv.${meta.level}`;
+            document.getElementById(`cost${tier}`).innerText = `${nextCost}G`;
+        });
+
+        if (enemies.length >= 50) {
+            gameOver();
+        }
+    }
+
+    // --- STREAMING_CHUNK: 고성능 프로시저럴 벡터 캐릭터 렌더링 세트 설계 ---
+
+    // 1. 도둑냥이 밴디트 (Bandit) - Common — 전신 고양이 도둑 캐릭터
+    function drawBandit(ctx, x, y, size, unit) {
+        ctx.save();
+        ctx.translate(x, y);
+        const bob = Math.sin(unit.pulseTimer * 2) * 1.5;
+        const s = size / 14; // 스케일 팩터
+
+        // === 다리 ===
+        const legSwing = Math.sin(unit.pulseTimer * 3) * 3;
+        ctx.fillStyle = '#334155';
+        // 왼쪽 다리
+        ctx.beginPath();
+        ctx.roundRect(-5*s, 8*s + bob, 4*s, 8*s + legSwing, 2*s);
+        ctx.fill();
+        // 오른쪽 다리
+        ctx.beginPath();
+        ctx.roundRect(1*s, 8*s + bob, 4*s, 8*s - legSwing, 2*s);
+        ctx.fill();
+        // 신발
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.roundRect(-6*s, 15*s + bob + legSwing, 6*s, 3*s, 1*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(1*s, 15*s + bob - legSwing, 6*s, 3*s, 1*s); ctx.fill();
+
+        // === 몸통 — 회색 후드 재킷 ===
+        ctx.fillStyle = '#475569';
+        ctx.beginPath();
+        ctx.roundRect(-7*s, 0*s + bob, 14*s, 10*s, 3*s);
+        ctx.fill();
+        // 가슴 줄무늬
+        ctx.fillStyle = '#64748b';
+        ctx.beginPath(); ctx.roundRect(-2*s, 1*s + bob, 4*s, 8*s, 1*s); ctx.fill();
+
+        // === 팔 ===
+        const armSwing = Math.sin(unit.pulseTimer * 3) * 4;
+        ctx.fillStyle = '#475569';
+        // 왼팔
+        ctx.beginPath(); ctx.roundRect(-11*s, 1*s + bob - armSwing, 5*s, 7*s, 2*s); ctx.fill();
+        // 오른팔 (무기 들고 있는 팔 — 조준 방향으로 회전됨)
+        ctx.beginPath(); ctx.roundRect(6*s, 1*s + bob + armSwing, 5*s, 7*s, 2*s); ctx.fill();
+
+        // === 머리 — 고양이 ===
+        ctx.fillStyle = '#64748b';
+        ctx.beginPath();
+        ctx.ellipse(0, -8*s + bob, 8*s, 7*s, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 고양이 귀
+        ctx.fillStyle = '#475569';
+        ctx.beginPath();
+        ctx.moveTo(-7*s, -12*s + bob); ctx.lineTo(-10*s, -18*s + bob); ctx.lineTo(-2*s, -13*s + bob);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(7*s, -12*s + bob); ctx.lineTo(10*s, -18*s + bob); ctx.lineTo(2*s, -13*s + bob);
+        ctx.closePath(); ctx.fill();
+        // 귀 안쪽 분홍
+        ctx.fillStyle = '#f9a8d4';
+        ctx.beginPath();
+        ctx.moveTo(-7*s, -13*s + bob); ctx.lineTo(-9*s, -17*s + bob); ctx.lineTo(-3*s, -13*s + bob);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(7*s, -13*s + bob); ctx.lineTo(9*s, -17*s + bob); ctx.lineTo(3*s, -13*s + bob);
+        ctx.closePath(); ctx.fill();
+
+        // 검은 강도 마스크
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.roundRect(-7*s, -11*s + bob, 14*s, 5*s, 2*s); ctx.fill();
+
+        // 빛나는 고양이 눈
+        ctx.fillStyle = '#eab308';
+        ctx.beginPath(); ctx.ellipse(-3*s, -9*s + bob, 2.5*s, 1.8*s, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(3*s, -9*s + bob, 2.5*s, 1.8*s, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#000';
+        ctx.beginPath(); ctx.ellipse(-3*s, -9*s + bob, 1.2*s, 1.8*s, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(3*s, -9*s + bob, 1.2*s, 1.8*s, 0, 0, Math.PI*2); ctx.fill();
+
+        // 콧수염 선
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 0.8*s;
+        ctx.beginPath(); ctx.moveTo(-1*s, -5*s + bob); ctx.lineTo(-7*s, -4*s + bob); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(1*s, -5*s + bob); ctx.lineTo(7*s, -4*s + bob); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-1*s, -4*s + bob); ctx.lineTo(-7*s, -3*s + bob); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(1*s, -4*s + bob); ctx.lineTo(7*s, -3*s + bob); ctx.stroke();
+
+        // === 무기: 단검 조준 ===
+        ctx.rotate(unit.aimAngle);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath(); ctx.roundRect(8*s, -1.5*s, 10*s, 3*s, 1*s); ctx.fill();
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath(); ctx.roundRect(6*s, -2*s, 4*s, 4*s, 1*s); ctx.fill();
+        ctx.restore();
+    }
+
+    // 2. 보안관 셰리프 (Sheriff) - Rare — 전신 카우보이 캐릭터
+    function drawSheriff(ctx, x, y, size, unit) {
+        ctx.save();
+        ctx.translate(x, y);
+        const bob = Math.sin(unit.pulseTimer * 1.5) * 1.2;
+        const s = size / 14;
+
+        // === 다리 — 청바지 ===
+        const legSwing = Math.sin(unit.pulseTimer * 3) * 3;
+        ctx.fillStyle = '#1d4ed8';
+        ctx.beginPath(); ctx.roundRect(-5*s, 8*s + bob, 4*s, 9*s + legSwing, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(1*s, 8*s + bob, 4*s, 9*s - legSwing, 2*s); ctx.fill();
+        // 카우보이 부츠
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath(); ctx.roundRect(-6.5*s, 15*s + bob + legSwing, 7*s, 4*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(0.5*s, 15*s + bob - legSwing, 7*s, 4*s, 2*s); ctx.fill();
+
+        // === 몸통 — 베이지 셔츠 + 조끼 ===
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath(); ctx.roundRect(-7*s, -1*s + bob, 14*s, 10*s, 3*s); ctx.fill();
+        // 갈색 조끼
+        ctx.fillStyle = '#92400e';
+        ctx.beginPath(); ctx.roundRect(-7*s, -1*s + bob, 4*s, 10*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(3*s, -1*s + bob, 4*s, 10*s, 2*s); ctx.fill();
+        // 황금 보안관 배지
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+            const a = (i * Math.PI * 2 / 5) - Math.PI / 2;
+            const r1 = 3*s, r2 = 1.5*s;
+            if (i === 0) ctx.moveTo(Math.cos(a)*r1, 3*s + bob + Math.sin(a)*r1);
+            else ctx.lineTo(Math.cos(a)*r1, 3*s + bob + Math.sin(a)*r1);
+            ctx.lineTo(Math.cos(a + Math.PI/5)*r2, 3*s + bob + Math.sin(a + Math.PI/5)*r2);
+        }
+        ctx.closePath(); ctx.fill();
+
+        // === 팔 ===
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath(); ctx.roundRect(-11*s, 0*s + bob, 5*s, 8*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(6*s, 0*s + bob, 5*s, 8*s, 2*s); ctx.fill();
+
+        // === 머리 — 살색 ===
+        ctx.fillStyle = '#fcd9a3';
+        ctx.beginPath(); ctx.ellipse(0, -9*s + bob, 7*s, 8*s, 0, 0, Math.PI*2); ctx.fill();
+
+        // 카우보이 모자
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath(); ctx.ellipse(0, -14*s + bob, 10*s, 2.5*s, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-6*s, -22*s + bob, 12*s, 9*s, 2*s); ctx.fill();
+        // 모자 밴드
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath(); ctx.roundRect(-6*s, -15.5*s + bob, 12*s, 2*s, 0); ctx.fill();
+
+        // 눈
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.ellipse(-2.5*s, -10*s + bob, 1.8*s, 1.5*s, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(2.5*s, -10*s + bob, 1.8*s, 1.5*s, 0, 0, Math.PI*2); ctx.fill();
+        // 눈동자 반짝임
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(-1.8*s, -10.5*s + bob, 0.6*s, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(3.2*s, -10.5*s + bob, 0.6*s, 0, Math.PI*2); ctx.fill();
+
+        // 콧수염
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath();
+        ctx.moveTo(-4*s, -7*s + bob); ctx.quadraticCurveTo(-2*s, -5.5*s + bob, 0, -6.5*s + bob);
+        ctx.quadraticCurveTo(2*s, -5.5*s + bob, 4*s, -7*s + bob);
+        ctx.quadraticCurveTo(2*s, -8.5*s + bob, 0, -7*s + bob);
+        ctx.quadraticCurveTo(-2*s, -8.5*s + bob, -4*s, -7*s + bob);
+        ctx.fill();
+
+        // === 쌍권총 조준 회전 ===
+        ctx.rotate(unit.aimAngle);
+        ctx.fillStyle = '#475569';
+        ctx.beginPath(); ctx.roundRect(8*s, -3.5*s, 12*s, 3*s, 1*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(8*s, 0.5*s, 12*s, 3*s, 1*s); ctx.fill();
+        // 총 손잡이
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath(); ctx.roundRect(6*s, -4*s, 4*s, 8*s, 1*s); ctx.fill();
+        ctx.restore();
+    }
+
+    // 3. 워머신 레일건 (War Machine) - Epic — 전신 로봇 메카 캐릭터
+    function drawWarMachine(ctx, x, y, size, unit) {
+        ctx.save();
+        ctx.translate(x, y);
+        const s = size / 14;
+        const walk = Math.sin(unit.pulseTimer * 3) * 3;
+
+        // === 다리 — 무한궤도 ===
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.roundRect(-6*s, 7*s, 5*s, 10*s + walk, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(1*s, 7*s, 5*s, 10*s - walk, 2*s); ctx.fill();
+        // 바퀴 디테일
+        ctx.fillStyle = '#334155';
+        ctx.beginPath(); ctx.arc(-3.5*s, 14*s + walk, 2.5*s, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(3.5*s, 14*s - walk, 2.5*s, 0, Math.PI*2); ctx.fill();
+
+        // === 몸통 — 장갑 바디 ===
+        ctx.fillStyle = '#374151';
+        ctx.beginPath(); ctx.roundRect(-9*s, -2*s, 18*s, 10*s, 3*s); ctx.fill();
+        ctx.strokeStyle = '#4b5563'; ctx.lineWidth = 1*s;
+        ctx.strokeRect(-9*s, -2*s, 18*s, 10*s);
+        // 가슴 환기구
+        ctx.fillStyle = '#1e293b';
+        for (let i = -2; i <= 2; i++) {
+            ctx.beginPath(); ctx.roundRect(i*3*s - 1*s, 1*s, 2*s, 5*s, 0.5*s); ctx.fill();
+        }
+        // 발광 코어
+        const glow = Math.sin(unit.pulseTimer * 4);
+        const coreColor = `rgba(168, 85, 247, ${0.7 + glow * 0.3})`;
+        ctx.fillStyle = coreColor;
+        ctx.beginPath(); ctx.arc(0, 3*s, 3*s, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#e9d5ff';
+        ctx.beginPath(); ctx.arc(0, 3*s, 1.5*s, 0, Math.PI*2); ctx.fill();
+
+        // === 어깨 장갑 ===
+        ctx.fillStyle = '#4b5563';
+        ctx.beginPath(); ctx.roundRect(-13*s, -4*s, 6*s, 7*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(7*s, -4*s, 6*s, 7*s, 2*s); ctx.fill();
+
+        // === 팔 ===
+        ctx.fillStyle = '#374151';
+        ctx.beginPath(); ctx.roundRect(-12*s, 2*s, 4*s, 6*s, 1*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(8*s, 2*s, 4*s, 6*s, 1*s); ctx.fill();
+
+        // === 머리 — 로봇 헬멧 ===
+        ctx.fillStyle = '#374151';
+        ctx.beginPath(); ctx.roundRect(-7*s, -14*s, 14*s, 13*s, 3*s); ctx.fill();
+        ctx.strokeStyle = '#6b7280'; ctx.lineWidth = 0.8*s;
+        ctx.strokeRect(-7*s, -14*s, 14*s, 13*s);
+        // 시각 센서 (바이저)
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.roundRect(-5.5*s, -11.5*s, 11*s, 4*s, 1.5*s); ctx.fill();
+        // 빛나는 눈
+        ctx.fillStyle = `rgba(168, 85, 247, ${0.8 + glow * 0.2})`;
+        ctx.beginPath(); ctx.ellipse(-3*s, -9.5*s, 2.2*s, 1.5*s, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(3*s, -9.5*s, 2.2*s, 1.5*s, 0, 0, Math.PI*2); ctx.fill();
+        // 입 격자
+        ctx.fillStyle = '#4b5563';
+        ctx.beginPath(); ctx.roundRect(-3.5*s, -5.5*s, 7*s, 2.5*s, 1*s); ctx.fill();
+        ctx.fillStyle = '#1e293b';
+        for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.roundRect((-3*s) + i*1.8*s, -5.5*s, 0.8*s, 2.5*s, 0); ctx.fill(); }
+
+        // === 이중 레일건 포신 회전 ===
+        ctx.rotate(unit.aimAngle);
+        ctx.fillStyle = '#111827';
+        ctx.beginPath(); ctx.roundRect(8*s, -4.5*s, 14*s, 3*s, 1*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(8*s, 1.5*s, 14*s, 3*s, 1*s); ctx.fill();
+        ctx.fillStyle = '#a855f7';
+        ctx.beginPath(); ctx.arc(22*s, -3*s, 2.5*s, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(22*s, 3*s, 2.5*s, 0, Math.PI*2); ctx.fill();
+        ctx.restore();
+    }
+
+    // 4. 어둠 사냥꾼 베인 (Vayne) - Legendary — 전신 다크 아처 캐릭터
+    function drawVayne(ctx, x, y, size, unit) {
+        ctx.save();
+        ctx.translate(x, y);
+        const bob = Math.sin(unit.pulseTimer * 1.8) * 1.3;
+        const s = size / 14;
+
+        // === 다리 — 어두운 가죽 바지 ===
+        const legSwing = Math.sin(unit.pulseTimer * 3.5) * 3;
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath(); ctx.roundRect(-5*s, 8*s + bob, 4*s, 9*s + legSwing, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(1*s, 8*s + bob, 4*s, 9*s - legSwing, 2*s); ctx.fill();
+        // 부츠
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.roundRect(-6*s, 14.5*s + bob + legSwing, 6*s, 4*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(0.5*s, 14.5*s + bob - legSwing, 6*s, 4*s, 2*s); ctx.fill();
+
+        // === 망토 자락 ===
+        ctx.fillStyle = '#3b0764';
+        ctx.beginPath();
+        ctx.moveTo(-3*s, 3*s + bob);
+        ctx.bezierCurveTo(-12*s, 8*s + bob, -14*s, 14*s + bob, -10*s, 18*s + bob);
+        ctx.lineTo(-6*s, 17*s + bob);
+        ctx.bezierCurveTo(-8*s, 12*s + bob, -6*s, 8*s + bob, 0, 6*s + bob);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(3*s, 3*s + bob);
+        ctx.bezierCurveTo(12*s, 8*s + bob, 14*s, 14*s + bob, 10*s, 18*s + bob);
+        ctx.lineTo(6*s, 17*s + bob);
+        ctx.bezierCurveTo(8*s, 12*s + bob, 6*s, 8*s + bob, 0, 6*s + bob);
+        ctx.closePath(); ctx.fill();
+
+        // === 몸통 — 어둠 갑옷 ===
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath(); ctx.roundRect(-7*s, -1*s + bob, 14*s, 10*s, 3*s); ctx.fill();
+        // 가슴 문양
+        ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 0.8*s;
+        ctx.beginPath(); ctx.moveTo(0, 0*s + bob); ctx.lineTo(0, 8*s + bob); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-4*s, 3*s + bob); ctx.lineTo(4*s, 3*s + bob); ctx.stroke();
+        // 붉은 눈 룬 문양
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.ellipse(0, 2*s + bob, 1.5*s, 1*s, 0, 0, Math.PI*2); ctx.fill();
+
+        // === 팔 ===
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath(); ctx.roundRect(-11*s, 0*s + bob, 5*s, 7*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(6*s, 0*s + bob, 5*s, 7*s, 2*s); ctx.fill();
+
+        // === 머리 — 후드 ===
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath(); ctx.ellipse(0, -9*s + bob, 8*s, 9*s, 0, 0, Math.PI*2); ctx.fill();
+        // 후드 그림자
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.ellipse(0, -8*s + bob, 6*s, 7*s, 0, 0, Math.PI*2); ctx.fill();
+        // 얼굴 그림자 안의 빨간 눈
+        ctx.fillStyle = '#ef4444';
+        ctx.shadowBlur = 6; ctx.shadowColor = '#ef4444';
+        ctx.beginPath(); ctx.ellipse(-2.5*s, -9*s + bob, 2*s, 1.2*s, Math.PI/6, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(2.5*s, -9*s + bob, 2*s, 1.2*s, -Math.PI/6, 0, Math.PI*2); ctx.fill();
+        ctx.shadowBlur = 0;
+        // 후드 첨탑
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath();
+        ctx.moveTo(-5*s, -16*s + bob); ctx.lineTo(0, -22*s + bob); ctx.lineTo(5*s, -16*s + bob);
+        ctx.closePath(); ctx.fill();
+
+        // === 크로스보우 조준 회전 ===
+        ctx.rotate(unit.aimAngle);
+        // 활대
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2*s;
+        ctx.beginPath(); ctx.arc(10*s, 0, 7*s, -Math.PI/2, Math.PI/2); ctx.stroke();
+        // 시위
+        ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 0.8*s;
+        ctx.beginPath(); ctx.moveTo(10*s, -7*s); ctx.lineTo(5*s, 0); ctx.lineTo(10*s, 7*s); ctx.stroke();
+        // 볼트 화살
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath(); ctx.roundRect(5*s, -1*s, 10*s, 2*s, 0.5*s); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(15*s, 0); ctx.lineTo(12*s, -2*s); ctx.lineTo(12*s, 2*s);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+    }
+
+    // 5. 디안 (냥법사 / 창천 청룡) - Mythic — 전신 고양이 마법사 & 청룡
+    function drawMythicDian(ctx, x, y, size, unit) {
+        ctx.save();
+        ctx.translate(x, y);
+        const isTransformed = unit.dianTransformTimer > 0;
+        const s = size / 14;
+
+        if (isTransformed) {
+            // === 창천 청룡 변신 모드 ===
+            const bob = Math.sin(unit.pulseTimer * 4) * 3.5;
+
+            // 꼬리
+            ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 5*s;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, 5*s + bob);
+            ctx.bezierCurveTo(-12*s, 12*s + bob, -16*s, 18*s + bob, -8*s, 22*s + bob);
+            ctx.stroke();
+
+            // 날개
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
+            ctx.beginPath();
+            ctx.moveTo(-2*s, -2*s + bob);
+            ctx.bezierCurveTo(-18*s, -10*s + bob, -22*s, 4*s + bob, -8*s, 8*s + bob);
+            ctx.closePath(); ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(2*s, -2*s + bob);
+            ctx.bezierCurveTo(18*s, -10*s + bob, 22*s, 4*s + bob, 8*s, 8*s + bob);
+            ctx.closePath(); ctx.fill();
+
+            // 몸통
+            ctx.fillStyle = '#0369a1';
+            ctx.beginPath(); ctx.ellipse(0, 4*s + bob, 7*s, 9*s, 0, 0, Math.PI*2); ctx.fill();
+            // 비늘 문양
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 0.5*s;
+            for (let r = 0; r < 3; r++) {
+                ctx.beginPath(); ctx.arc(0, 4*s + bob, (r+1)*2.5*s, 0, Math.PI); ctx.stroke();
+            }
+
+            // 머리
+            ctx.fillStyle = '#0284c7';
+            ctx.beginPath(); ctx.ellipse(0, -7*s + bob, 7*s, 6*s, 0, 0, Math.PI*2); ctx.fill();
+            // 뿔
+            ctx.fillStyle = '#f1f5f9';
+            ctx.beginPath(); ctx.moveTo(-4*s, -11*s + bob); ctx.lineTo(-7*s, -18*s + bob); ctx.lineTo(-1*s, -12*s + bob); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(4*s, -11*s + bob); ctx.lineTo(7*s, -18*s + bob); ctx.lineTo(1*s, -12*s + bob); ctx.closePath(); ctx.fill();
+            // 청룡 눈
+            ctx.fillStyle = '#fef08a';
+            ctx.shadowBlur = 8; ctx.shadowColor = '#38bdf8';
+            ctx.beginPath(); ctx.ellipse(-3*s, -7*s + bob, 2.5*s, 1.8*s, 0, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(3*s, -7*s + bob, 2.5*s, 1.8*s, 0, 0, Math.PI*2); ctx.fill();
+            ctx.shadowBlur = 0;
+            // 수염
+            ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 0.8*s;
+            ctx.beginPath(); ctx.moveTo(-1*s, -4*s + bob); ctx.lineTo(-9*s, -2*s + bob); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(1*s, -4*s + bob); ctx.lineTo(9*s, -2*s + bob); ctx.stroke();
+
+            // 여의주 조준
+            ctx.rotate(unit.aimAngle);
+            ctx.shadowBlur = 10; ctx.shadowColor = '#38bdf8';
+            ctx.fillStyle = '#e0f2fe';
+            ctx.beginPath(); ctx.arc(size + 6*s, 0, 4*s, 0, Math.PI*2); ctx.fill();
+            ctx.shadowBlur = 0;
+
+        } else {
+            // === 냥법사 일반 모드 ===
+            const bob = Math.sin(unit.pulseTimer * 1.5) * 1.2;
+
+            // 로브 하단
+            ctx.fillStyle = '#4c1d95';
+            ctx.beginPath();
+            ctx.moveTo(-8*s, 18*s + bob);
+            ctx.bezierCurveTo(-10*s, 10*s + bob, -8*s, 4*s + bob, -6*s, 1*s + bob);
+            ctx.lineTo(6*s, 1*s + bob);
+            ctx.bezierCurveTo(8*s, 4*s + bob, 10*s, 10*s + bob, 8*s, 18*s + bob);
+            ctx.closePath(); ctx.fill();
+            // 로브 하단 장식
+            ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 0.8*s;
+            ctx.beginPath(); ctx.moveTo(-7*s, 14*s + bob); ctx.lineTo(7*s, 14*s + bob); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(-8*s, 17*s + bob); ctx.lineTo(8*s, 17*s + bob); ctx.stroke();
+
+            // 몸통
+            ctx.fillStyle = '#5b21b6';
+            ctx.beginPath(); ctx.roundRect(-6*s, -1*s + bob, 12*s, 9*s, 2*s); ctx.fill();
+            // 가슴 별 문양
+            ctx.fillStyle = '#c4b5fd';
+            ctx.beginPath(); ctx.arc(0, 3*s + bob, 2*s, 0, Math.PI*2); ctx.fill();
+
+            // 팔 + 소매
+            ctx.fillStyle = '#4c1d95';
+            ctx.beginPath(); ctx.roundRect(-11*s, 0*s + bob, 5*s, 7*s, 3*s); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(6*s, 0*s + bob, 5*s, 7*s, 3*s); ctx.fill();
+
+            // 머리 — 흰 고양이
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath(); ctx.ellipse(0, -9*s + bob, 7*s, 7*s, 0, 0, Math.PI*2); ctx.fill();
+            // 귀
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath(); ctx.moveTo(-5*s, -14*s + bob); ctx.lineTo(-8*s, -19*s + bob); ctx.lineTo(-1*s, -14*s + bob); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(5*s, -14*s + bob); ctx.lineTo(8*s, -19*s + bob); ctx.lineTo(1*s, -14*s + bob); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fda4af'; // 귀 안쪽
+            ctx.beginPath(); ctx.moveTo(-5*s, -15*s + bob); ctx.lineTo(-7*s, -18*s + bob); ctx.lineTo(-2*s, -15*s + bob); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(5*s, -15*s + bob); ctx.lineTo(7*s, -18*s + bob); ctx.lineTo(2*s, -15*s + bob); ctx.closePath(); ctx.fill();
+
+            // 뾰족 마녀 모자
+            ctx.fillStyle = '#3b0764';
+            ctx.beginPath(); ctx.ellipse(0, -14*s + bob, 7*s, 2*s, 0, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(-6*s, -14*s + bob); ctx.lineTo(0, -24*s + bob); ctx.lineTo(6*s, -14*s + bob); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 0.8*s;
+            ctx.strokeRect(-6*s, -14*s + bob, 12*s, 0.5*s);
+
+            // 눈
+            ctx.fillStyle = '#06b6d4';
+            ctx.beginPath(); ctx.arc(-3*s, -9*s + bob, 2*s, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(3*s, -9*s + bob, 2*s, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#000';
+            ctx.beginPath(); ctx.arc(-3*s, -9*s + bob, 1*s, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(3*s, -9*s + bob, 1*s, 0, Math.PI*2); ctx.fill();
+            // 코/입
+            ctx.fillStyle = '#fda4af';
+            ctx.beginPath(); ctx.arc(0, -7*s + bob, 1*s, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 0.6*s;
+            ctx.beginPath(); ctx.arc(0, -6*s + bob, 2*s, 0.2, Math.PI - 0.2); ctx.stroke();
+
+            // 마법 지팡이 조준
+            ctx.rotate(unit.aimAngle);
+            ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 1.5*s;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(size + 5*s, 0); ctx.stroke();
+            ctx.fillStyle = '#fdf2f8';
+            ctx.shadowBlur = 8; ctx.shadowColor = '#ec4899';
+            ctx.beginPath(); ctx.arc(size + 5*s, 0, 3*s, 0, Math.PI*2); ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        ctx.restore();
+    }
+
+    // 6. 랜슬롯 (은빛 기사) - Mythic — 전신 갑옷 기사 캐릭터
+    function drawMythicLancelot(ctx, x, y, size, unit) {
+        ctx.save();
+        ctx.translate(x, y);
+        const bob = Math.sin(unit.pulseTimer * 1.6) * 1.2;
+        const s = size / 14;
+
+        // === 다리 — 판금 다리갑옷 ===
+        const legSwing = Math.sin(unit.pulseTimer * 2.8) * 2.5;
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath(); ctx.roundRect(-5.5*s, 8*s + bob, 5*s, 8*s + legSwing, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(0.5*s, 8*s + bob, 5*s, 8*s - legSwing, 2*s); ctx.fill();
+        // 발 갑옷
+        ctx.fillStyle = '#94a3b8';
+        ctx.beginPath(); ctx.roundRect(-7*s, 14.5*s + bob + legSwing, 7*s, 4*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(0*s, 14.5*s + bob - legSwing, 7*s, 4*s, 2*s); ctx.fill();
+        // 무릎 갑옷
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.arc(-3*s, 11*s + bob + legSwing, 3*s, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(3*s, 11*s + bob - legSwing, 3*s, 0, Math.PI*2); ctx.fill();
+
+        // === 몸통 — 가슴 판금갑옷 ===
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.roundRect(-8*s, -2*s + bob, 16*s, 11*s, 4*s); ctx.fill();
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 0.8*s;
+        ctx.strokeRect(-8*s, -2*s + bob, 16*s, 11*s);
+        // 가슴 십자 문장
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath(); ctx.roundRect(-1.2*s, -0.5*s + bob, 2.4*s, 8*s, 0.5*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-5*s, 2*s + bob, 10*s, 2.4*s, 0.5*s); ctx.fill();
+
+        // === 어깨 갑옷 ===
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath(); ctx.roundRect(-13*s, -4*s + bob, 6*s, 7*s, 3*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(7*s, -4*s + bob, 6*s, 7*s, 3*s); ctx.fill();
+
+        // === 팔갑옷 ===
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath(); ctx.roundRect(-12*s, 2*s + bob, 5*s, 7*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(7*s, 2*s + bob, 5*s, 7*s, 2*s); ctx.fill();
+
+        // === 투구 ===
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.roundRect(-7.5*s, -14*s + bob, 15*s, 13*s, 5*s); ctx.fill();
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 0.8*s;
+        ctx.strokeRect(-7.5*s, -14*s + bob, 15*s, 13*s);
+        // 바이저 (눈 슬릿)
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.roundRect(-5.5*s, -10*s + bob, 4.5*s, 2.5*s, 1*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(1*s, -10*s + bob, 4.5*s, 2.5*s, 1*s); ctx.fill();
+        // 빛나는 눈빛
+        ctx.fillStyle = '#38bdf8';
+        ctx.shadowBlur = 5; ctx.shadowColor = '#38bdf8';
+        ctx.beginPath(); ctx.roundRect(-5*s, -9.8*s + bob, 3.5*s, 1.5*s, 0.5*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(1.5*s, -9.8*s + bob, 3.5*s, 1.5*s, 0.5*s); ctx.fill();
+        ctx.shadowBlur = 0;
+        // 붉은 깃털 장식
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.moveTo(-2*s, -14*s + bob);
+        ctx.bezierCurveTo(-4*s, -20*s + bob, 2*s, -22*s + bob, 4*s, -16*s + bob);
+        ctx.bezierCurveTo(6*s, -20*s + bob, 2*s, -24*s + bob, 0, -18*s + bob);
+        ctx.closePath(); ctx.fill();
+
+        // === 광검 조준 회전 ===
+        ctx.rotate(unit.aimAngle);
+        const swordLen = size + 10*s;
+        const gradSword = ctx.createLinearGradient(4*s, 0, swordLen, 0);
+        gradSword.addColorStop(0, 'rgba(56, 189, 248, 0.3)');
+        gradSword.addColorStop(0.5, '#38bdf8');
+        gradSword.addColorStop(1, '#e0f2fe');
+        // 손잡이
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath(); ctx.roundRect(2*s, -2.5*s, 5*s, 5*s, 1*s); ctx.fill();
+        // 칼날
+        ctx.strokeStyle = gradSword; ctx.lineWidth = 3.5*s; ctx.lineCap = 'round';
+        ctx.shadowBlur = 8; ctx.shadowColor = '#38bdf8';
+        ctx.beginPath(); ctx.moveTo(6*s, 0); ctx.lineTo(swordLen, 0); ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.restore();
+    }
+
+    // 7. 개구리 왕자 - Mythic & 8. 황금 성룡 (King Frog) - God
+    function drawMythicFrog(ctx, x, y, size, unit, isKing = false) {
+        ctx.save();
+        ctx.translate(x, y);
+        const s = size / 14;
+
+        if (isKing) {
+            // === 황금 성룡 — 전신 드래곤 ===
+            const bob = Math.sin(unit.pulseTimer * 3.5) * 4;
+
+            // 꼬리
+            ctx.strokeStyle = '#ca8a04'; ctx.lineWidth = 6*s; ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, 8*s + bob);
+            ctx.bezierCurveTo(14*s, 14*s + bob, 18*s, 20*s + bob, 10*s, 24*s + bob);
+            ctx.stroke();
+
+            // 날개
+            const wingFlap = Math.sin(unit.pulseTimer * 4) * 5;
+            ctx.fillStyle = 'rgba(234, 179, 8, 0.5)';
+            ctx.beginPath();
+            ctx.moveTo(-4*s, -2*s + bob);
+            ctx.bezierCurveTo(-20*s, -14*s + bob + wingFlap, -26*s, 2*s + bob, -10*s, 8*s + bob);
+            ctx.closePath(); ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(4*s, -2*s + bob);
+            ctx.bezierCurveTo(20*s, -14*s + bob + wingFlap, 26*s, 2*s + bob, 10*s, 8*s + bob);
+            ctx.closePath(); ctx.fill();
+            // 날개 뼈대
+            ctx.strokeStyle = 'rgba(234, 179, 8, 0.9)'; ctx.lineWidth = 0.8*s;
+            ctx.beginPath(); ctx.moveTo(-4*s, -2*s + bob); ctx.lineTo(-20*s, -10*s + bob + wingFlap); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(-4*s, -2*s + bob); ctx.lineTo(-16*s, -4*s + bob); ctx.lineTo(-24*s, 2*s + bob); ctx.stroke();
+
+            // 몸통
+            ctx.fillStyle = '#eab308';
+            ctx.beginPath(); ctx.ellipse(0, 3*s + bob, 8*s, 10*s, 0, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 0.8*s;
+            // 비늘
+            for (let row = 0; row < 3; row++) {
+                for (let col = -1; col <= 1; col++) {
+                    ctx.beginPath(); ctx.arc(col*4*s, -1*s + row*3.5*s + bob, 2*s, Math.PI, 0); ctx.stroke();
+                }
+            }
+            // 배 (밝은 부분)
+            ctx.fillStyle = '#fef9c3';
+            ctx.beginPath(); ctx.ellipse(0, 4*s + bob, 4*s, 6*s, 0, 0, Math.PI*2); ctx.fill();
+
+            // 앞발
+            ctx.fillStyle = '#eab308';
+            ctx.beginPath(); ctx.roundRect(-11*s, 1*s + bob, 5*s, 7*s, 3*s); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(6*s, 1*s + bob, 5*s, 7*s, 3*s); ctx.fill();
+            // 발톱
+            ctx.fillStyle = '#ca8a04';
+            ctx.beginPath(); ctx.arc(-9*s, 9*s + bob, 1.5*s, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(-6.5*s, 10*s + bob, 1.5*s, 0, Math.PI*2); ctx.fill();
+
+            // 뒷다리
+            ctx.fillStyle = '#ca8a04';
+            ctx.beginPath(); ctx.roundRect(-6*s, 11*s + bob, 5*s, 6*s, 2*s); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(1*s, 11*s + bob, 5*s, 6*s, 2*s); ctx.fill();
+
+            // 머리
+            ctx.fillStyle = '#eab308';
+            ctx.beginPath(); ctx.ellipse(0, -9*s + bob, 9*s, 7*s, 0, 0, Math.PI*2); ctx.fill();
+            // 뿔/더듬이
+            ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.5*s;
+            ctx.beginPath(); ctx.moveTo(-3*s, -14*s + bob); ctx.bezierCurveTo(-6*s, -20*s + bob, -10*s, -22*s + bob, -8*s, -25*s + bob); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(3*s, -14*s + bob); ctx.bezierCurveTo(6*s, -20*s + bob, 10*s, -22*s + bob, 8*s, -25*s + bob); ctx.stroke();
+
+            // 왕관
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.moveTo(-7*s, -13*s + bob);
+            ctx.lineTo(-9*s, -20*s + bob); ctx.lineTo(-4*s, -16*s + bob);
+            ctx.lineTo(0, -22*s + bob); ctx.lineTo(4*s, -16*s + bob);
+            ctx.lineTo(9*s, -20*s + bob); ctx.lineTo(7*s, -13*s + bob);
+            ctx.closePath(); ctx.fill();
+            // 왕관 보석
+            ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(0, -19*s + bob, 2*s, 0, Math.PI*2); ctx.fill();
+
+            // 눈 (왕눈이 드래곤)
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.ellipse(-4*s, -10*s + bob, 3.5*s, 3*s, 0, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(4*s, -10*s + bob, 3.5*s, 3*s, 0, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath(); ctx.ellipse(-4*s, -10*s + bob, 2*s, 2.5*s, 0, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(4*s, -10*s + bob, 2*s, 2.5*s, 0, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#000';
+            ctx.beginPath(); ctx.arc(-4*s, -10*s + bob, 1*s, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(4*s, -10*s + bob, 1*s, 0, Math.PI*2); ctx.fill();
+
+            // 용 콧구멍 연기
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.6)';
+            ctx.beginPath(); ctx.ellipse(-2*s, -4*s + bob, 1.5*s, 1*s, 0, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(2*s, -4*s + bob, 1.5*s, 1*s, 0, 0, Math.PI*2); ctx.fill();
+
+            // 조준
+            ctx.rotate(unit.aimAngle);
+            ctx.shadowBlur = 12; ctx.shadowColor = '#facc15';
+            ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4*s;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(size + 12*s, 0); ctx.stroke();
+            ctx.shadowBlur = 0;
+
+        } else {
+            // === 개구리 왕자 — 전신 귀여운 개구리 ===
+            const bob = Math.sin(unit.pulseTimer * 1.5) * 1.5;
+
+            // 뒷다리 (하체)
+            const legSwing = Math.sin(unit.pulseTimer * 2) * 2;
+            ctx.fillStyle = '#16a34a';
+            ctx.beginPath(); ctx.roundRect(-7*s, 9*s + bob + legSwing, 6*s, 7*s, 3*s); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(1*s, 9*s + bob - legSwing, 6*s, 7*s, 3*s); ctx.fill();
+            // 발
+            ctx.fillStyle = '#15803d';
+            ctx.beginPath(); ctx.ellipse(-5*s, 17*s + bob + legSwing, 5*s, 2.5*s, 0, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(5*s, 17*s + bob - legSwing, 5*s, 2.5*s, 0, 0, Math.PI*2); ctx.fill();
+
+            // 몸통
+            ctx.fillStyle = '#22c55e';
+            ctx.beginPath(); ctx.ellipse(0, 4*s + bob, 8*s, 9*s, 0, 0, Math.PI*2); ctx.fill();
+            // 배 (밝은 부분)
+            ctx.fillStyle = '#86efac';
+            ctx.beginPath(); ctx.ellipse(0, 5*s + bob, 5*s, 6*s, 0, 0, Math.PI*2); ctx.fill();
+
+            // 앞발 (팔)
+            ctx.fillStyle = '#22c55e';
+            ctx.beginPath(); ctx.roundRect(-12*s, 1*s + bob, 5*s, 6*s, 3*s); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(7*s, 1*s + bob, 5*s, 6*s, 3*s); ctx.fill();
+            // 손가락
+            ctx.fillStyle = '#16a34a';
+            for (let f = 0; f < 3; f++) {
+                ctx.beginPath(); ctx.arc(-11*s + f*1.5*s, 7.5*s + bob, 1.2*s, 0, Math.PI*2); ctx.fill();
+                ctx.beginPath(); ctx.arc(8*s + f*1.5*s, 7.5*s + bob, 1.2*s, 0, Math.PI*2); ctx.fill();
+            }
+
+            // 머리 (왕눈이)
+            ctx.fillStyle = '#22c55e';
+            ctx.beginPath(); ctx.ellipse(0, -7*s + bob, 8*s, 7.5*s, 0, 0, Math.PI*2); ctx.fill();
+            // 눈 돌출부
+            ctx.fillStyle = '#16a34a';
+            ctx.beginPath(); ctx.arc(-4.5*s, -13*s + bob, 4.5*s, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(4.5*s, -13*s + bob, 4.5*s, 0, Math.PI*2); ctx.fill();
+            // 흰 눈
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(-4.5*s, -13*s + bob, 3.5*s, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(4.5*s, -13*s + bob, 3.5*s, 0, Math.PI*2); ctx.fill();
+            // 눈동자
+            ctx.fillStyle = '#000';
+            ctx.beginPath(); ctx.arc(-4.5*s, -13*s + bob, 2*s, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(4.5*s, -13*s + bob, 2*s, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(-3.5*s, -14*s + bob, 0.7*s, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(5.5*s, -14*s + bob, 0.7*s, 0, Math.PI*2); ctx.fill();
+
+            // 입 (웃는 미소)
+            ctx.strokeStyle = '#15803d'; ctx.lineWidth = 1.2*s;
+            ctx.beginPath(); ctx.arc(0, -4*s + bob, 5*s, 0.2, Math.PI - 0.2); ctx.stroke();
+            // 홍조
+            ctx.fillStyle = 'rgba(248, 113, 113, 0.6)';
+            ctx.beginPath(); ctx.ellipse(-6*s, -5*s + bob, 2.5*s, 1.5*s, 0, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(6*s, -5*s + bob, 2.5*s, 1.5*s, 0, 0, Math.PI*2); ctx.fill();
+
+            // 미니 왕관
+            ctx.fillStyle = '#eab308';
+            ctx.beginPath();
+            ctx.moveTo(-5*s, -19*s + bob);
+            ctx.lineTo(-7*s, -24*s + bob); ctx.lineTo(-2.5*s, -21*s + bob);
+            ctx.lineTo(0, -26*s + bob); ctx.lineTo(2.5*s, -21*s + bob);
+            ctx.lineTo(7*s, -24*s + bob); ctx.lineTo(5*s, -19*s + bob);
+            ctx.closePath(); ctx.fill();
+            // 왕관 보석
+            ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(0, -23*s + bob, 1.5*s, 0, Math.PI*2); ctx.fill();
+
+            // 혓바닥 조준
+            ctx.rotate(unit.aimAngle);
+            ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.5*s; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(size + 5*s, 0); ctx.stroke();
+            // 혀 끝 동그라미
+            ctx.fillStyle = '#f43f5e';
+            ctx.beginPath(); ctx.arc(size + 5*s, 0, 2*s, 0, Math.PI*2); ctx.fill();
+        }
+
+        ctx.restore();
+    }
+
+    // 9. 배트맨 (Bane) - Mythic — 전신 배트맨 캐릭터
+    function drawMythicBane(ctx, x, y, size, unit) {
+        ctx.save();
+        ctx.translate(x, y);
+        const bob = Math.sin(unit.pulseTimer * 2.2) * 1.5;
+        const s = size / 14;
+
+        // === 망토 — 박쥐 날개 형태 ===
+        const capeFlap = Math.sin(unit.pulseTimer * 2) * 3;
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.moveTo(-3*s, 2*s + bob);
+        ctx.bezierCurveTo(-16*s, -4*s + bob + capeFlap, -20*s, 12*s + bob, -14*s, 18*s + bob);
+        ctx.bezierCurveTo(-12*s, 14*s + bob, -8*s, 10*s + bob, -4*s, 8*s + bob);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(3*s, 2*s + bob);
+        ctx.bezierCurveTo(16*s, -4*s + bob + capeFlap, 20*s, 12*s + bob, 14*s, 18*s + bob);
+        ctx.bezierCurveTo(12*s, 14*s + bob, 8*s, 10*s + bob, 4*s, 8*s + bob);
+        ctx.closePath(); ctx.fill();
+
+        // === 다리 — 검은 바지 ===
+        const legSwing = Math.sin(unit.pulseTimer * 3) * 2.5;
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.roundRect(-5.5*s, 8*s + bob, 5*s, 9*s + legSwing, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(0.5*s, 8*s + bob, 5*s, 9*s - legSwing, 2*s); ctx.fill();
+        // 부츠
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.roundRect(-6.5*s, 15*s + bob + legSwing, 7*s, 4*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(0*s, 15*s + bob - legSwing, 7*s, 4*s, 2*s); ctx.fill();
+
+        // === 몸통 — 배트 수트 ===
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.roundRect(-8*s, -2*s + bob, 16*s, 11*s, 4*s); ctx.fill();
+        // 배트 심볼 (가슴)
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.moveTo(0, 0*s + bob);
+        ctx.bezierCurveTo(-5*s, -3*s + bob, -8*s, 2*s + bob, -5*s, 4*s + bob);
+        ctx.bezierCurveTo(-3*s, 5*s + bob, 0, 3*s + bob, 0, 3*s + bob);
+        ctx.bezierCurveTo(0, 3*s + bob, 3*s, 5*s + bob, 5*s, 4*s + bob);
+        ctx.bezierCurveTo(8*s, 2*s + bob, 5*s, -3*s + bob, 0, 0*s + bob);
+        ctx.fill();
+
+        // 유틸리티 벨트
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath(); ctx.roundRect(-8*s, 7*s + bob, 16*s, 2.5*s, 1*s); ctx.fill();
+        // 벨트 파우치
+        ctx.fillStyle = '#b45309';
+        for (let b2 = -3; b2 <= 3; b2 += 2) {
+            ctx.beginPath(); ctx.roundRect(b2*s - 1.2*s, 7.2*s + bob, 2.4*s, 2*s, 0.5*s); ctx.fill();
+        }
+
+        // === 어깨 + 팔 ===
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.roundRect(-13*s, -3*s + bob, 6*s, 7*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(7*s, -3*s + bob, 6*s, 7*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-12*s, 3*s + bob, 5*s, 7*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(7*s, 3*s + bob, 5*s, 7*s, 2*s); ctx.fill();
+
+        // === 배트맨 투구 ===
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.roundRect(-7*s, -14*s + bob, 14*s, 13*s, 5*s); ctx.fill();
+        // 배트 귀 (첨탑)
+        ctx.beginPath();
+        ctx.moveTo(-6*s, -14*s + bob); ctx.lineTo(-9*s, -22*s + bob); ctx.lineTo(-3*s, -14*s + bob);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(6*s, -14*s + bob); ctx.lineTo(9*s, -22*s + bob); ctx.lineTo(3*s, -14*s + bob);
+        ctx.closePath(); ctx.fill();
+
+        // 흰 눈 슬릿
+        ctx.fillStyle = '#fff';
+        ctx.shadowBlur = 5; ctx.shadowColor = '#fff';
+        ctx.beginPath(); ctx.roundRect(-6*s, -10*s + bob, 4.5*s, 2*s, 2*s); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(1.5*s, -10*s + bob, 4.5*s, 2*s, 2*s); ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // 턱/입 라인
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 0.8*s;
+        ctx.beginPath(); ctx.arc(0, -5.5*s + bob, 3.5*s, 0.2, Math.PI - 0.2); ctx.stroke();
+
+        // === 야구 배트 조준 회전 ===
+        ctx.rotate(unit.aimAngle);
+        // 배트 몸통
+        const grad = ctx.createLinearGradient(4*s, -3*s, 4*s, 3*s);
+        grad.addColorStop(0, '#c084fc');
+        grad.addColorStop(0.5, '#a855f7');
+        grad.addColorStop(1, '#7c3aed');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.roundRect(4*s, -3*s, size + 8*s, 6*s, 3*s); ctx.fill();
+        // 배트 손잡이 테이프
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5*s;
+        for (let t = 0; t < 3; t++) {
+            ctx.beginPath(); ctx.moveTo(5*s + t*2*s, -3*s); ctx.lineTo(5*s + t*2*s, 3*s); ctx.stroke();
+        }
+        ctx.restore();
+    }
+
+    // --- STREAMING_CHUNK: 몬스터 3종 드로잉 구현 모듈 ---
+    // 일반 몬스터 — 슬라임 크리처
+    function drawVoidVirus(ctx, enemy) {
+        ctx.save();
+        ctx.translate(enemy.x, enemy.y);
+        const nextPoint = PATH[enemy.pathIndex + 1];
+        let angle = 0;
+        if (nextPoint) angle = Math.atan2(nextPoint.y - enemy.y, nextPoint.x - enemy.x);
+        ctx.rotate(angle);
+
+        const r = enemy.radius;
+        const anim = enemy.animOffset;
+        const wobble = Math.sin(Date.now() * 0.008 + anim) * 1.5;
+
+        // 그림자
+        ctx.fillStyle = 'rgba(0,0,0,0.3)';
+        ctx.beginPath(); ctx.ellipse(0, r + 1, r * 0.9, r * 0.3, 0, 0, Math.PI*2); ctx.fill();
+
+        // 다리/발 (4개)
+        ctx.fillStyle = '#b91c1c';
+        for (let i = 0; i < 4; i++) {
+            const legAngle = (i / 4) * Math.PI * 2;
+            const legWave = Math.sin(Date.now() * 0.01 + i * 1.5 + anim) * 2;
+            const lx = Math.cos(legAngle) * (r + 2);
+            const ly = Math.sin(legAngle) * (r + 2) + legWave;
+            ctx.beginPath(); ctx.roundRect(lx - 1.5, ly - 1, 5, 3, 1); ctx.fill();
+        }
+
+        // 몸통 (앞쪽 공이 크고 뒤쪽 작음)
+        ctx.fillStyle = '#7f1d1d';
+        ctx.beginPath(); ctx.ellipse(-r * 0.3, wobble * 0.5, r * 0.8, r * 0.7, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath(); ctx.ellipse(r * 0.3, wobble, r, r, 0, 0, Math.PI*2); ctx.fill();
+
+        // 점액 텍스처
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.ellipse(r * 0.15, wobble - r * 0.2, r * 0.4, r * 0.35, -0.3, 0, Math.PI*2); ctx.fill();
+
+        // 눈 (앞쪽)
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.ellipse(r * 0.5, wobble - r * 0.2, r * 0.35, r * 0.3, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath(); ctx.ellipse(r * 0.5, wobble - r * 0.2, r * 0.2, r * 0.25, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#000';
+        ctx.beginPath(); ctx.arc(r * 0.5, wobble - r * 0.2, r * 0.1, 0, Math.PI*2); ctx.fill();
+
+        // 이빨
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.moveTo(r*0.2, wobble + r*0.25); ctx.lineTo(r*0.35, wobble + r*0.42); ctx.lineTo(r*0.5, wobble + r*0.25); ctx.fill();
+
+        ctx.restore();
+    }
+
+    // 스피드 몬스터 — 날렵한 그림자 도마뱀
+    function drawRiftStalker(ctx, enemy) {
+        ctx.save();
+        ctx.translate(enemy.x, enemy.y);
+        const nextPoint = PATH[enemy.pathIndex + 1];
+        let angle = 0;
+        if (nextPoint) angle = Math.atan2(nextPoint.y - enemy.y, nextPoint.x - enemy.x);
+        ctx.rotate(angle);
+
+        const r = enemy.radius;
+        const anim = enemy.animOffset;
+        const t = Date.now() * 0.012 + anim;
+        const bodyWave = Math.sin(t) * 1.5;
+
+        // 그림자
+        ctx.fillStyle = 'rgba(0,0,0,0.25)';
+        ctx.beginPath(); ctx.ellipse(0, r * 0.9, r * 1.2, r * 0.25, 0, 0, Math.PI*2); ctx.fill();
+
+        // 꼬리 (길고 날렵)
+        ctx.strokeStyle = '#4c1d95'; ctx.lineWidth = r * 0.4; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.5, bodyWave);
+        ctx.bezierCurveTo(-r * 1.5, bodyWave * 2, -r * 2.2, bodyWave * 0.5, -r * 2.8, bodyWave * 1.5);
+        ctx.stroke();
+        // 꼬리 끝 (얇아지는)
+        ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = r * 0.15;
+        ctx.beginPath();
+        ctx.moveTo(-r * 2.2, bodyWave * 0.5);
+        ctx.lineTo(-r * 3.5, bodyWave * 2);
+        ctx.stroke();
+
+        // 다리 (6개 — 빠른 동작)
+        ctx.strokeStyle = '#6d28d9'; ctx.lineWidth = r * 0.25;
+        for (let i = 0; i < 3; i++) {
+            const lx = -r * 0.3 + i * r * 0.4;
+            const legWave = Math.sin(t + i * 1.2) * r * 0.6;
+            ctx.beginPath(); ctx.moveTo(lx, -r * 0.2); ctx.lineTo(lx - r * 0.3, -r * 0.7 - legWave); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(lx, r * 0.2); ctx.lineTo(lx - r * 0.3, r * 0.7 + legWave); ctx.stroke();
+        }
+
+        // 몸통 (날렵한 유선형)
+        const grad = ctx.createLinearGradient(-r, 0, r, 0);
+        grad.addColorStop(0, '#3b0764');
+        grad.addColorStop(0.6, '#6d28d9');
+        grad.addColorStop(1, '#c084fc');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.bezierCurveTo(r * 0.5, -r * 0.55, -r * 0.5, -r * 0.5, -r, bodyWave);
+        ctx.bezierCurveTo(-r * 0.5, r * 0.5, r * 0.5, r * 0.55, r, 0);
+        ctx.closePath(); ctx.fill();
+
+        // 등 줄무늬 (속도감)
+        ctx.strokeStyle = 'rgba(196, 132, 252, 0.5)'; ctx.lineWidth = r * 0.12;
+        for (let s = 0; s < 3; s++) {
+            ctx.beginPath(); ctx.moveTo(-r * 0.2 + s * r * 0.2, -r * 0.45); ctx.lineTo(-r * 0.4 + s * r * 0.2, r * 0.45); ctx.stroke();
+        }
+
+        // 머리
+        ctx.fillStyle = '#7c3aed';
+        ctx.beginPath(); ctx.ellipse(r * 0.6, 0, r * 0.55, r * 0.42, 0, 0, Math.PI*2); ctx.fill();
+
+        // 눈 (앞쪽)
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.ellipse(r * 0.8, -r * 0.15, r * 0.22, r * 0.18, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath(); ctx.ellipse(r * 0.82, -r * 0.15, r * 0.12, r * 0.16, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#000';
+        ctx.beginPath(); ctx.arc(r * 0.82, -r * 0.15, r * 0.07, 0, Math.PI*2); ctx.fill();
+
+        // 속도 잔상 이펙트
+        const speedTrail = `rgba(124, 58, 237, ${0.15 + Math.sin(t)*0.08})`;
+        ctx.fillStyle = speedTrail;
+        ctx.beginPath(); ctx.ellipse(-r * 1.2, bodyWave, r * 0.6, r * 0.35, 0, 0, Math.PI*2); ctx.fill();
+
+        ctx.restore();
+    }
+
+    // 보스 몬스터 — 메카 카오스 비스트 (로봇 골렘)
+    function drawMechaChaosBeast(ctx, enemy) {
+        ctx.save();
+        ctx.translate(enemy.x, enemy.y);
+        const nextPoint = PATH[enemy.pathIndex + 1];
+        let angle = 0;
+        if (nextPoint) angle = Math.atan2(nextPoint.y - enemy.y, nextPoint.x - enemy.x);
+        ctx.rotate(angle);
+
+        const r = enemy.radius;
+        const clock = Date.now();
+        const walk = Math.sin(clock * 0.008) * r * 0.2;
+        const flash = (clock / 300) % 2 > 1;
+
+        // 그림자
+        ctx.fillStyle = 'rgba(0,0,0,0.4)';
+        ctx.beginPath(); ctx.ellipse(0, r * 1.1, r * 1.1, r * 0.3, 0, 0, Math.PI*2); ctx.fill();
+
+        // === 다리 (4개) ===
+        ctx.fillStyle = '#374151';
+        // 앞발
+        ctx.beginPath(); ctx.roundRect(r * 0.2, r * 0.4, r * 0.5, r * 0.7 + walk, r * 0.1); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(r * 0.2, r * 0.4 + r * 0.7 + walk, r * 0.7, r * 0.2, r * 0.1); ctx.fill(); // 발
+        ctx.beginPath(); ctx.roundRect(-r * 0.7, r * 0.4, r * 0.5, r * 0.7 - walk, r * 0.1); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-r * 0.9, r * 0.4 + r * 0.7 - walk, r * 0.7, r * 0.2, r * 0.1); ctx.fill();
+        // 뒷발
+        ctx.fillStyle = '#1f2937';
+        ctx.beginPath(); ctx.roundRect(r * 0.1, -r * 0.6, r * 0.4, r * 0.6 - walk, r * 0.1); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(r * 0.1, -r * 0.6 - r * 0.15 - walk, r * 0.6, r * 0.2, r * 0.1); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-r * 0.5, -r * 0.6, r * 0.4, r * 0.6 + walk, r * 0.1); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-r * 0.7, -r * 0.6 - r * 0.15 + walk, r * 0.6, r * 0.2, r * 0.1); ctx.fill();
+
+        // === 몸통 메인 ===
+        ctx.fillStyle = '#111827';
+        ctx.strokeStyle = '#374151'; ctx.lineWidth = r * 0.08;
+        ctx.beginPath(); ctx.roundRect(-r * 0.85, -r * 0.45, r * 1.7, r * 1.0, r * 0.15); ctx.fill(); ctx.stroke();
+
+        // 장갑 패널 디테일
+        ctx.fillStyle = '#1f2937';
+        ctx.beginPath(); ctx.roundRect(-r * 0.7, -r * 0.35, r * 0.55, r * 0.8, r * 0.1); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(r * 0.15, -r * 0.35, r * 0.55, r * 0.8, r * 0.1); ctx.fill();
+
+        // 발광 코어 (가슴)
+        const coreGlow = flash ? '#ef4444' : '#7f1d1d';
+        ctx.fillStyle = coreGlow;
+        ctx.shadowBlur = flash ? 15 : 5;
+        ctx.shadowColor = '#ef4444';
+        ctx.beginPath(); ctx.arc(-r * 0.1, r * 0.1, r * 0.28, 0, Math.PI*2); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = flash ? '#fca5a5' : '#dc2626';
+        ctx.beginPath(); ctx.arc(-r * 0.1, r * 0.1, r * 0.15, 0, Math.PI*2); ctx.fill();
+
+        // === 어깨 캐논 ===
+        ctx.fillStyle = '#374151';
+        ctx.beginPath(); ctx.roundRect(r * 0.6, -r * 0.55, r * 0.45, r * 0.45, r * 0.1); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-r * 1.05, -r * 0.55, r * 0.45, r * 0.45, r * 0.1); ctx.fill();
+        // 캐논 포신
+        ctx.fillStyle = '#111827';
+        ctx.beginPath(); ctx.roundRect(r * 0.85, -r * 0.48, r * 0.5, r * 0.3, r * 0.05); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-r * 1.35, -r * 0.48, r * 0.5, r * 0.3, r * 0.05); ctx.fill();
+        // 캐논 발광
+        ctx.fillStyle = flash ? '#f97316' : '#9a3412';
+        ctx.beginPath(); ctx.arc(r * 1.35, -r * 0.33, r * 0.1, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-r * 1.35, -r * 0.33, r * 0.1, 0, Math.PI*2); ctx.fill();
+
+        // === 머리 ===
+        ctx.fillStyle = '#1f2937';
+        ctx.strokeStyle = '#4b5563'; ctx.lineWidth = r * 0.07;
+        ctx.beginPath(); ctx.roundRect(-r * 0.55, -r * 1.1, r * 1.1, r * 0.7, r * 0.12); ctx.fill(); ctx.stroke();
+
+        // 눈 바이저
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.roundRect(-r * 0.45, -r * 1.0, r * 0.9, r * 0.3, r * 0.08); ctx.fill();
+        // 눈 빛 (주사 형태)
+        ctx.fillStyle = flash ? '#fbbf24' : '#dc2626';
+        ctx.shadowBlur = 8; ctx.shadowColor = flash ? '#fbbf24' : '#ef4444';
+        ctx.beginPath(); ctx.roundRect(-r * 0.4, -r * 0.97, r * 0.35, r * 0.22, r * 0.05); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(r * 0.05, -r * 0.97, r * 0.35, r * 0.22, r * 0.05); ctx.fill();
+        ctx.shadowBlur = 0;
+        // 안테나
+        ctx.strokeStyle = '#6b7280'; ctx.lineWidth = r * 0.08;
+        ctx.beginPath(); ctx.moveTo(-r * 0.2, -r * 1.1); ctx.lineTo(-r * 0.3, -r * 1.45); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(r * 0.2, -r * 1.1); ctx.lineTo(r * 0.3, -r * 1.45); ctx.stroke();
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(-r * 0.3, -r * 1.45, r * 0.08, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(r * 0.3, -r * 1.45, r * 0.08, 0, Math.PI*2); ctx.fill();
+
+        ctx.restore();
+    }
+
+    // --- STREAMING_CHUNK: 종합 렌더링 엔진 루프 ---
+    function draw() {
+        ctx.fillStyle = '#05070f';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = 'rgba(99, 102, 241, 0.03)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < canvas.width; x += 25) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+        }
+        for (let y = 0; y < canvas.height; y += 25) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+        }
+
+        decoParticles.forEach(p => {
+            ctx.fillStyle = `rgba(139, 92, 246, ${p.opacity})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // 1. 적 침공 S자 순환 테두리 레일
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.8)';
+        ctx.lineWidth = 30;
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        PATH.forEach((p, idx) => {
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(99, 102, 241, 0.15)'; ctx.lineWidth = 14; ctx.stroke();
+        ctx.strokeStyle = 'rgba(99, 102, 241, 0.45)'; ctx.lineWidth = 2; ctx.stroke();
+
+        const flowTime = (Date.now() / 140) % 20;
+        ctx.fillStyle = 'rgba(129, 140, 248, 0.4)';
+        for (let i = 0; i < PATH.length - 1; i++) {
+            const p1 = PATH[i]; const p2 = PATH[i+1];
+            const dx = p2.x - p1.x; const dy = p2.y - p1.y;
+            const dist = Math.hypot(dx, dy);
+            for (let d = flowTime; d < dist; d += 35) {
+                const ratio = d / dist;
+                ctx.beginPath(); ctx.arc(p1.x + dx*ratio, p1.y + dy*ratio, 2, 0, Math.PI*2); ctx.fill();
+            }
+        }
+
+        // 2. 중앙 수비 기틀 통제 보드 제단
+        ctx.fillStyle = 'rgba(11, 16, 30, 0.9)';
+        ctx.strokeStyle = 'rgba(99, 102, 241, 0.3)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(110, 175, 280, 150, 14); ctx.fill(); ctx.stroke();
+
+        // 3. 15개 격자 타일
+        for (let i = 0; i < TOTAL_SLOTS; i++) {
+            const coords = getSlotCoords(i);
+            
+            if (selectedSlotIndex === i) {
+                ctx.fillStyle = 'rgba(234, 179, 8, 0.18)';
+                ctx.strokeStyle = '#eab308'; ctx.lineWidth = 2.2;
+            } else {
+                ctx.fillStyle = 'rgba(8, 10, 18, 0.9)';
+                ctx.strokeStyle = 'rgba(71, 85, 105, 0.4)'; ctx.lineWidth = 1.2;
+            }
+            
+            ctx.beginPath(); ctx.arc(coords.x, coords.y, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+
+        // 4. 게이트 포탈 및 아군 코어
+        const portalPulse = Math.sin(Date.now() / 180) * 4 + 20;
+        const gradPortal = ctx.createRadialGradient(30, 30, 2, 30, 30, portalPulse);
+        gradPortal.addColorStop(0, '#ec4899'); gradPortal.addColorStop(1, 'rgba(139, 92, 246, 0)');
+        ctx.fillStyle = gradPortal;
+        ctx.beginPath(); ctx.arc(30, 30, portalPulse, 0, Math.PI*2); ctx.fill();
+
+        const corePulse = Math.sin(Date.now() / 140) * 3 + 18;
+        const gradCore = ctx.createRadialGradient(130, 250, 2, 130, 250, corePulse);
+        gradCore.addColorStop(0, '#06b6d4'); gradCore.addColorStop(1, 'rgba(59, 130, 246, 0)');
+        ctx.fillStyle = gradCore;
+        ctx.beginPath(); ctx.arc(130, 250, corePulse, 0, Math.PI*2); ctx.fill();
+
+        // 5. 가디언 그래픽 드로잉
+        for (let i = 0; i < TOTAL_SLOTS; i++) {
+            const unit = gridSlots[i];
+            if (!unit) continue;
+
+            const coords = getSlotCoords(i);
+            const size = 14 * unit.animScale;
+
+            if (selectedSlotIndex === i) {
+                ctx.strokeStyle = 'rgba(234, 179, 8, 0.15)'; ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.arc(coords.x, coords.y, getUnitRange(unit.name), 0, Math.PI * 2); ctx.stroke();
+                ctx.fillStyle = 'rgba(234, 179, 8, 0.015)'; ctx.fill();
+            }
+
+            if (unit.tier === 'COMMON') {
+                drawBandit(ctx, coords.x, coords.y, size, unit);
+            } else if (unit.tier === 'RARE') {
+                drawSheriff(ctx, coords.x, coords.y, size, unit);
+            } else if (unit.tier === 'EPIC') {
+                drawWarMachine(ctx, coords.x, coords.y, size, unit);
+            } else if (unit.tier === 'LEGENDARY') {
+                drawVayne(ctx, coords.x, coords.y, size, unit);
+            } else if (unit.tier === 'MYTHIC') {
+                if (unit.name === 'DIAN') drawMythicDian(ctx, coords.x, coords.y, size, unit);
+                else if (unit.name === 'LANCELOT') drawMythicLancelot(ctx, coords.x, coords.y, size, unit);
+                else if (unit.name === 'FROG') drawMythicFrog(ctx, coords.x, coords.y, size, unit, false);
+                else if (unit.name === 'BANE') drawMythicBane(ctx, coords.x, coords.y, size, unit);
+            } else if (unit.tier === 'GOD') {
+                if (unit.name === 'KING_FROG') drawMythicFrog(ctx, coords.x, coords.y, size + 2, unit, true);
+            }
+        }
+
+        // 웨이브 타이머 카운트다운 표시 (입구 포털 위)
+        if (waveTimerActive && isWaveActive) {
+            const remaining = Math.max(0, 10 - waveTimer);
+            const timerColor = remaining <= 3 ? '#ef4444' : (remaining <= 6 ? '#f59e0b' : '#22d3ee');
+            const timerScale = remaining <= 3 ? (1 + Math.sin(Date.now() / 120) * 0.15) : 1;
+
+            ctx.save();
+            ctx.translate(30, 30);
+            ctx.scale(timerScale, timerScale);
+
+            // 배경 원
+            ctx.beginPath();
+            ctx.arc(0, -36, 18, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0,0,0,0.75)';
+            ctx.fill();
+            ctx.strokeStyle = timerColor;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // 원형 진행 바
+            const angle = ((10 - remaining) / 10) * Math.PI * 2 - Math.PI / 2;
+            ctx.beginPath();
+            ctx.arc(0, -36, 18, -Math.PI / 2, angle);
+            ctx.strokeStyle = timerColor;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // 숫자
+            ctx.fillStyle = timerColor;
+            ctx.font = `bold ${remaining <= 3 ? '13' : '11'}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(Math.ceil(remaining), 0, -36);
+
+            // "다음 웨이브" 텍스트
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.font = 'bold 7px Arial';
+            ctx.fillText('다음웨이브', 0, -18);
+
+            ctx.restore();
+        }
+
+        // 6. 몬스터 렌더링
+        enemies.forEach(enemy => {
+            if (enemy.type === 'boss') drawMechaChaosBeast(ctx, enemy);
+            else if (enemy.type === 'speedy') drawRiftStalker(ctx, enemy);
+            else drawVoidVirus(ctx, enemy);
+
+            const barW = enemy.radius * 2;
+            const barX = enemy.x - enemy.radius;
+            const barY = enemy.y - enemy.radius - 5;
+            ctx.fillStyle = '#111827'; ctx.fillRect(barX, barY, barW, 2.5);
+            const hpRatio = Math.max(0, enemy.hp / enemy.maxHp);
+            ctx.fillStyle = enemy.type === 'boss' ? '#e11d48' : (enemy.type === 'speedy' ? '#a855f7' : '#10b981');
+            ctx.fillRect(barX, barY, barW * hpRatio, 2.5);
+        });
+
+        // 7. 레이저 탄두 투사체 드로잉
+        projectiles.forEach(p => {
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = p.name === 'KING_FROG' ? 5 : (p.name === 'BANE' ? 3 : 2);
+            ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(p.x, p.y);
+            const tailX = p.x - ((p.target.x - p.x) * 0.12);
+            const tailY = p.y - ((p.target.y - p.y) * 0.12);
+            ctx.lineTo(tailX, tailY); ctx.stroke();
+        });
+
+        // 8. 팝업 데미지 및 텍스트 효과
+        effects.forEach(eff => {
+            if (eff.type === 'sparkle') {
+                ctx.fillStyle = eff.color;
+                ctx.beginPath(); ctx.arc(eff.x, eff.y, 2.2 * (eff.life / 30), 0, Math.PI * 2); ctx.fill();
+            } else {
+                ctx.fillStyle = eff.color;
+                ctx.font = 'bold 10px Pretendard'; ctx.textAlign = 'center';
+                ctx.fillText(eff.text, eff.x, eff.y);
+            }
+        });
+    }
+
+    // --- STREAMING_CHUNK: 게임 통제 루프 및 생태계 수립 ---
+    function gameLoop() {
+        updateEnemies();
+        updateCombat();
+        updateEffects();
+        draw();
+
+        if (enemies.length >= 40) {
+            canvas.style.borderColor = 'rgba(239, 68, 68, 0.75)';
+        } else {
+            canvas.style.borderColor = 'rgba(99, 102, 241, 0.3)';
+        }
+
+        requestAnimationFrame(gameLoop);
+    }
+
+    function gameOver() {
+        showMsg("체력 방전! 넥서스 본진이 영구 붕괴되었습니다. 도박과 합성 전술을 정비하십시오.");
+        isWaveActive = false;
+        waveTimer = 0;
+        waveTimerActive = false;
+        enemies = []; projectiles = []; effects = [];
+        gridSlots = Array(TOTAL_SLOTS).fill(null);
+        selectedSlotIndex = null;
+        const cfg = DIFFICULTY_CONFIG[currentDifficulty];
+        gold = cfg.gold; luckyStone = cfg.stones; hp = 20; wave = 1; gameSpeed = 1;
+        gambleCount = 0;
+        enemiesToSpawn = 0;
+        speedVal.innerText = "1X";
+        mineLevel = 1;
+        
+        unitDetailPanel.classList.add('hidden');
+
+        artifacts = { clover: false, scythe: false, lens: false, goldBag: false };
+        missions.forEach(m => { m.current = 0; m.completed = false; });
+        missions[2].current = 1;
+
+        Object.keys(UNIT_TYPES).forEach(tier => {
+            if (UNIT_TYPES[tier].level) UNIT_TYPES[tier].level = 1;
+        });
+
+        checkMissions();
+        updateUI();
+
+        document.getElementById('gameScreen').classList.add('hidden');
+        document.getElementById('lobbyScreen').classList.remove('hidden');
+        refreshDifficultyButtons();
+    }
+
+    // 승리 처리
+    function handleVictory() {
+        // 현재 난이도 클리어 저장
+        if (!clearedDifficulties.includes(currentDifficulty)) {
+            clearedDifficulties.push(currentDifficulty);
+            localStorage.setItem('clearedDiffs', JSON.stringify(clearedDifficulties));
+        }
+
+        const diffLabels = { easy: '쉬움', normal: '보통', hard: '어려움', impossible: '불가능' };
+        const nextDiff = { easy: 'normal', normal: 'hard', hard: 'impossible', impossible: null };
+        const next = nextDiff[currentDifficulty];
+
+        let victoryMsg = `🎉 [${diffLabels[currentDifficulty]}] ${MAX_WAVE}웨이브 완전 클리어!`;
+        if (next) victoryMsg += ` → [${diffLabels[next]}] 난이도가 해금되었습니다!`;
+        else victoryMsg += ` 모든 난이도를 제패하셨습니다! 전설의 수호자!`;
+
+        showMsg(victoryMsg);
+        isWaveActive = false;
+        waveTimerActive = false;
+
+        setTimeout(() => {
+            alert(victoryMsg);
+            gameOver();
+        }, 500);
+    }
+
+    function switchTab(tabId) {
+        initAudio();
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.add('hidden'));
+
+        const targetBtn = document.getElementById(`tab-${tabId}`);
+        const targetPane = document.getElementById(`pane-${tabId}`);
+        
+        if (targetBtn && targetPane) {
+            targetBtn.classList.add('active');
+            targetPane.classList.remove('hidden');
+        }
+    }
+
+    summonBtn.addEventListener('click', summonUnit);
+    document.getElementById('waveBtn').addEventListener('click', startWave);
+    
+    speedBtn.addEventListener('click', function() {
+        initAudio();
+        if (gameSpeed === 1) {
+            gameSpeed = 2; speedVal.innerText = "2X";
+            showMsg("배속 전투 통제 활성화!");
+        } else {
+            gameSpeed = 1; speedVal.innerText = "1X";
+            showMsg("표준 정밀 1X 흐름으로 환원합니다.");
+        }
+    });
+
+    soundBtn.addEventListener('click', function() {
+        initAudio();
+        isSoundMuted = !isSoundMuted;
+        if (isSoundMuted) {
+            soundIcon.className = "fa-solid fa-volume-xmark";
+            showMsg("음향 묵음 설정됨.");
+        } else {
+            soundIcon.className = "fa-solid fa-volume-high";
+            showMsg("효과음 사운드 출력 가동.");
+            playSound('upgrade');
+        }
+    });
+
+    // 난이도 버튼 새로고침 (클리어 상태 반영)
+    function refreshDifficultyButtons() {
+        const order = ['easy', 'normal', 'hard', 'impossible'];
+        const infoTexts = {
+            easy:       '🌱 <b style="color:#10b981">쉬움</b> — 몬스터 7마리/웨이브 · 50웨이브 · 행운석 3개 · 골드 150',
+            normal:     '⚔️ <b style="color:#3b82f6">보통</b> — 몬스터 10마리/웨이브 · 50웨이브 · 행운석 3개 · 골드 150',
+            hard:       '💀 <b style="color:#f97316">어려움</b> — 몬스터 12마리/웨이브 · 50웨이브 · 행운석 3개 · 골드 150',
+            impossible: '🔥 <b style="color:#ef4444">불가능</b> — 몬스터 15마리/웨이브 · 50웨이브 · 행운석 3개 · 골드 150'
+        };
+
+        order.forEach((diff, idx) => {
+            const btn = document.querySelector(`[data-diff="${diff}"]`);
+            if (!btn) return;
+            const lockBadge = btn.querySelector('.lock-badge');
+            const isUnlocked = idx === 0 || clearedDifficulties.includes(order[idx - 1]);
+            const isCleared = clearedDifficulties.includes(diff);
+            const isSelected = currentDifficulty === diff;
+
+            if (isUnlocked) {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                if (lockBadge) lockBadge.remove();
+                // 클리어 뱃지
+                if (isCleared && !btn.querySelector('.clear-badge')) {
+                    const cb = document.createElement('span');
+                    cb.className = 'clear-badge absolute -top-1.5 -right-1 bg-amber-500 text-black text-[7px] px-1 rounded-full font-black';
+                    cb.textContent = '✓';
+                    btn.appendChild(cb);
+                }
+            }
+
+            // 선택 표시
+            if (isSelected && isUnlocked) {
+                btn.classList.add('ring-2', 'ring-white', 'brightness-125');
+            } else {
+                btn.classList.remove('ring-2', 'ring-white', 'brightness-125');
+            }
+        });
+
+        // 정보 박스 업데이트
+        const infoBox = document.getElementById('diffInfoText');
+        if (infoBox) infoBox.innerHTML = infoTexts[currentDifficulty];
+    }
+
+    // 난이도 버튼 클릭 이벤트
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            if (this.disabled) return;
+            currentDifficulty = this.dataset.diff;
+            refreshDifficultyButtons();
+        });
+    });
+
+    document.getElementById('startGameBtn').addEventListener('click', function() {
+        initAudio();
+        // 난이도 설정 적용
+        const cfg = DIFFICULTY_CONFIG[currentDifficulty];
+        gold = cfg.gold;
+        luckyStone = cfg.stones;
+        hp = 20;
+        wave = 1;
+        gameSpeed = 1;
+        speedVal.innerText = "1X";
+        enemiesToSpawn = 0;
+        enemies = []; projectiles = []; effects = [];
+        gridSlots = Array(TOTAL_SLOTS).fill(null);
+        selectedSlotIndex = null;
+        gambleCount = 0;
+        mineLevel = 1;
+        artifacts = { clover: false, scythe: false, lens: false, goldBag: false };
+        missions.forEach(m => { m.current = 0; m.completed = false; });
+        missions[2].current = 1;
+        Object.keys(UNIT_TYPES).forEach(tier => { if (UNIT_TYPES[tier].level) UNIT_TYPES[tier].level = 1; });
+
+        document.getElementById('lobbyScreen').classList.add('hidden');
+        document.getElementById('gameScreen').classList.remove('hidden');
+        showMsg(`[${cfg.label}] 난이도 시작! 몬스터 ${cfg.monstersPerWave}마리/웨이브 · 50웨이브 수비 개시!`);
+        switchTab('upgrade');
+        updateUI();
+        checkMissions();
+    });
+
+    const codexModal = document.getElementById('codexModal');
+    document.getElementById('openCodexBtn').addEventListener('click', () => { initAudio(); codexModal.classList.remove('hidden'); });
+    document.getElementById('inGameCodexBtn').addEventListener('click', () => { initAudio(); codexModal.classList.remove('hidden'); });
+    document.getElementById('closeCodexBtn').addEventListener('click', () => { codexModal.classList.add('hidden'); });
+
+    window.onload = function () {
+        requestAnimationFrame(gameLoop);
+        refreshDifficultyButtons();
+        updateUI();
+    }
+</script>
+</body>
+</html>
